@@ -1,3 +1,26 @@
+# Legal source update: December 1, 2026 (app 2.4, build 136)
+
+For app version 2.4 (build 136, app main e06ade9b plus the version bump). Plain-language drafting, not legal advice;
+the owner reviews it. Prior page source (the live November 12 text) archived unmodified at
+`legal-archive/policies-before-2026-12-01.txt`. The November 21 draft in `~/Developer/mbl-website-ai` never went live;
+some of its legal wording is reused where the code still matches. Last Updated is December 1, 2026 on Privacy, Terms,
+EULA, Cookies and Acceptable Use; AI Disclosure, Purchases and Refunds and Subscription Terms say Updated December 1.
+
+- App-version notice: version 2.4, Bible built in, Sermon Deck back, Zoom Canvas gone, AI study aids switched off
+  (consent first if turned on), Lifetime only, no monthly plans; links the new archive.
+- Bible: KJV, WEB, BSB bundled, 18 more downloaded book by book from our Supabase storage (no account details sent),
+  all from eBible.org, which lists every one as public domain in the USA. EULA 5.2 rewritten.
+- Sermon Deck: what is stored, fellowship-only sharing, live following, presenter music on the presenter's phone,
+  PowerPoint read on the device (file not uploaded), PDF and picture export saved on the device, deletion.
+- AI study aids: described as switched off and optional, with provider (Anthropic, Claude), what is sent, what comes
+  back, what is kept (`canvas_ai_uses`, `canvas_ai_consents`, `canvas_ai_reports`) and limits. Nothing claims AI is live.
+- Purchases: Lifetime only (RevenueCat, App Store, Google Play). Cloud plan and pool wording removed, except a line for
+  anyone holding a monthly plan from an earlier version and the Cloud 20 / Cloud 50 commitment.
+- Cookie table: `mbl_bible_translation_v1`, IndexedDB `mybiblelens_bible_text`, deck keys and IndexedDB
+  `mbl-deck-store-v1`, `mbl:legal-acceptance:pending:v1`.
+- **Owner to decide:** the app records Terms acceptance as version `2026-11-21` (`CURRENT_TERMS_VERSION`), while this
+  page is dated December 1, 2026 and no November 21 page was ever published. The app code was not changed.
+
 # Legal source update: November 12, 2026
 
 For the Scripture Canvas app (app main 9c51f925). Goes live only with the Scripture Canvas App Store build, together
