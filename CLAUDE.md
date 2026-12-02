@@ -62,6 +62,12 @@ part of Lifetime. Purchase terms live only in legal.html, which is edited separa
 
 - Shared canvases are on in production since 2026-11-13: fellowship only (Kingdom ID friends), editors plus up to 50
   viewers, no public links. Sermon decks (added 2026-11-21) share with the fellowship the same way.
+- One exception (branch `feature/deck-public-viewer`, December 1, 2026): a deck owner can make a view-only **public
+  link** to a Sermon Deck. It opens `deck/index.html` here (`/deck/#<token>`, token in the fragment), which shows slide
+  pictures and follows the presenter. The page talks only to this site and the app's Supabase project
+  (`deck-public` Edge Function, `get_public_deck_position` RPC) with the publishable key, has its own strict CSP and
+  `noindex`, and is disallowed in robots.txt. It does nothing until the app's server switch
+  (`app_private.deck_public_settings.enabled`) is on. Do not add it to the sitemap or link it from the landing page.
 - The island bar has five stops: Home, Scripture Canvas, Sermon, Journey, Apostle Profile. Zoom Canvas and Flow are gone.
 - The Bible is built in: KJV, WEB and BSB offline, 18 more Bibles fetched book by book on first read and kept on the device (eBible.org).
 - AI study aids exist in the app code but the server switch is off: never mention AI on the landing page.

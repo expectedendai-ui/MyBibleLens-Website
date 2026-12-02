@@ -8,9 +8,9 @@
     "format": "prettier --write \"**/*.{html,css,js,json,md}\"",
     "format:check": "prettier --check \"**/*.{html,css,js,json,md}\"",
     "test": "playwright test",
-    "test:smoke": "playwright test tests/smoke.spec.js",
+    "test:smoke": "playwright test tests/smoke.spec.js tests/deck-viewer.spec.js",
     "test:visual": "playwright test tests/visual.spec.js",
-    "test:ci": "playwright test tests/smoke.spec.js",
+    "test:ci": "playwright test tests/smoke.spec.js tests/deck-viewer.spec.js",
     "test:headed": "playwright test --headed",
     "test:update": "playwright test --update-snapshots",
     "test:report": "playwright show-report"
