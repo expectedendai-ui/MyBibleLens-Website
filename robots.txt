@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Sermon Deck public links: the viewer holds no content of its own and is never indexed.
+Disallow: /deck/
 
 Sitemap: https://mybiblelens.us/sitemap.xml

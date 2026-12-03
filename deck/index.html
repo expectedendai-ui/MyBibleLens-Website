@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Sermon Deck public viewer. The link is /deck/#<token>: the token stays in the fragment, which a browser never
+      sends to a server. This page talks only to this site and the app's Supabase project, and loads no third-party
+      script, font or picture.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://wokvqbxkzugceuvcrsyl.supabase.co; connect-src https://wokvqbxkzugceuvcrsyl.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1008" />
+    <title>Sermon Deck · MyBibleLens</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/deck/viewer.css" />
+  </head>
+  <body>
+    <main class="viewer" id="viewer" data-state="loading">
+      <header class="viewer__top">
+        <a class="viewer__brand" href="/" aria-label="MyBibleLens home">MyBibleLens</a>
+        <h1 class="viewer__title" id="deck-title">Sermon Deck</h1>
+        <span class="viewer__live" id="live-chip" hidden>Live</span>
+      </header>
+
+      <section class="viewer__stage" id="stage" aria-live="polite">
+        <img id="slide" class="viewer__slide" alt="" hidden />
+        <p class="viewer__message" id="message">Opening the slides…</p>
+      </section>
+
+      <nav class="viewer__controls" id="controls" aria-label="Slides" hidden>
+        <button type="button" class="viewer__button" id="prev" aria-label="Previous slide">‹</button>
+        <span class="viewer__count" id="count" aria-live="polite"></span>
+        <button type="button" class="viewer__button" id="next" aria-label="Next slide">›</button>
+      </nav>
+      <div class="viewer__follow-row">
+        <button type="button" class="viewer__follow" id="follow" hidden>Follow the presenter</button>
+        <button type="button" class="viewer__ghost" id="fullscreen" hidden>Full screen</button>
+        <button type="button" class="viewer__ghost" id="retry" hidden>Try again</button>
+      </div>
+
+      <footer class="viewer__foot">
+        <p>
+          Shared with <a href="/">MyBibleLens</a>, the Sanctuary App for Christianity. You see the slides only, and no account is needed.
+          <a href="/legal.html#privacy">Privacy</a>
+        </p>
+      </footer>
+    </main>
+    <script src="/deck/viewer.js" defer></script>
+  </body>
+</html>
