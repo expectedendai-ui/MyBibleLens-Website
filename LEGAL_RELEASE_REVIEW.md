@@ -1,3 +1,16 @@
+# Legal source update: December 5, 2026 (Scripture Seals on profiles)
+
+For app main b4e6eba4 (Scripture Seals on profiles, favorite verse). Plain-language drafting, not legal advice; the
+owner reviews it. Prior page source (the live December 1 text with the December 2 additions) archived unmodified at
+`legal-archive/policies-before-2026-12-05.txt`. Last Updated is December 5, 2026 on Privacy only; no other policy
+changed.
+
+- Privacy, Information We Collect: new paragraph "Your profile and your reading". Anyone who looks a reader up by
+  Kingdom ID sees the chapter count and plan medals; the fellowship also sees Scripture Seals (chapters and times
+  read) and the favorite verse. Worked out from Journey's marked days, nothing new recorded. Show my reading (Settings,
+  Scripture Seals) hides it; blocked people see none of it. Matches app migration 20261205140000 and 20261205130000.
+- Go live together with, or after, the production promotion of those migrations.
+
 # Legal source update: December 1, 2026 (app 2.4, build 136)
 
 For app version 2.4 (build 136, app main e06ade9b plus the version bump). Plain-language drafting, not legal advice;
