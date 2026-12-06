@@ -604,10 +604,14 @@ test.describe("MyBibleLens marketing site — the app as it is today", () => {
     }
   });
 
-  test("the home page never names the private site", async ({ page }) => {
-    const response = await page.goto("/");
-    const html = (await response?.text()) ?? "";
-    expect(html).not.toContain(PRIVATE_SITE);
+  // The company site went public on 2026-12-05, so the home page now links to it.
+  test("the home page links to the company site", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".footer-legal a")).toHaveAttribute(
+      "href",
+      "https://expectedend.co/"
+    );
+    await expect(page.locator(".footer-legal")).toContainText("Made by ExpectedEnd");
   });
 
   test("the normal mouse pointer shows on desktop", async ({ page }) => {
