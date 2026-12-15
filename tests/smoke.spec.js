@@ -176,9 +176,7 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     await page.goto("/");
     await waitForPageReady(page);
     await expect(page.locator(".hero-title")).toHaveText(/MyBibleLens/);
-    await expect(page.locator(".hero-tagline")).toHaveText(
-      "The first ever Scripture Canvas. Your Bible."
-    );
+    await expect(page.locator(".hero-tagline")).toHaveText("The first ever Scripture Canvas.");
     await expect(page.locator(".hero-eyebrow, .hero-lead")).toHaveCount(0);
     await expect(page.locator(".hero")).not.toContainText("Bringing you closer to God");
   });
