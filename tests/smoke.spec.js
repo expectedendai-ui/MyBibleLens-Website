@@ -39,16 +39,18 @@ test.describe("MyBibleLens marketing site — smoke", () => {
   });
 
   test("legal copy keeps the fixed promises and drops retired features", async ({ page }) => {
-    await page.goto("/legal.html#eula");
-    const legal = await page.evaluate(() => document.body.textContent || "");
+    await page.goto("/eula/");
+    const legal = (await page.evaluate(() => document.body.textContent || "")).replace(/\s+/g, " ");
     expect(legal).not.toMatch(
       /Halo Vision|DREAM INTERPRETATIONS|crisis filtering|acknowledge all reports/
     );
-    expect(legal).toContain("We review reports within 72 hours");
-    expect(legal).toContain("Backups are kept for up to 6 months");
-    await expect(page.locator("#eula-24")).toContainText(
-      "3601 N Military Trail, Boca Raton, FL 33431"
-    );
+    await page.goto("/acceptable-use/");
+    await expect(page.locator("main")).toContainText("We review reports within 72 hours");
+    await page.goto("/privacy/");
+    await expect(page.locator("main")).toContainText("Backups are kept for up to 6 months");
+    await page.goto("/eula/");
+    await expect(page.locator("#eula-24")).toContainText("legal@mybiblelens.us");
+    expect(legal, "no street address on the site").not.toMatch(/Military Trail|Boca Raton/);
     await expect(page.locator("#eula-24")).toContainText("Third-Party Beneficiary");
 
     await page.goto("/");
@@ -138,13 +140,6 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     }
     expect(legalApplication.copyrightYear).toBe(2026);
     await expect(page.locator("body")).not.toContainText("MyBibleLens LLC");
-    await expect(page.locator("#terms")).toContainText(
-      "EXPECTEDEND LLC, the operator of MyBibleLens™"
-    );
-    await expect(page.locator("#privacy")).toContainText(
-      "EXPECTEDEND LLC, as the operator of MyBibleLens™, is the data controller"
-    );
-    await expect(page.locator("#dmca")).toContainText("Copyright Contact");
     await expect(page.locator(".company-attribution")).toContainText(
       "Denzel owns the MyBibleLens copyright and licenses it to EXPECTEDEND LLC"
     );
@@ -155,33 +150,37 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     });
     expect(ownershipBounds.left).toBeGreaterThanOrEqual(0);
     expect(ownershipBounds.right).toBeLessThanOrEqual(ownershipBounds.viewportWidth);
-    await expect(page.locator("#terms")).toContainText(
-      "Denzel Rigaud owns those copyrights and licenses them to EXPECTEDEND LLC"
-    );
-    await expect(page.locator("#eula")).toContainText(
-      "Copyright in the MBL IP is owned by Denzel Rigaud and licensed to EXPECTEDEND LLC"
-    );
     await expect(page.locator(".footer-bottom")).toContainText(
       "© 2026 Denzel Rigaud. MyBibleLens is published by EXPECTEDEND LLC under license."
     );
+    await page.goto("/terms/");
+    await expect(page.locator("main")).toContainText(
+      "EXPECTEDEND LLC, the operator of MyBibleLens™"
+    );
+    await expect(page.locator("main")).toContainText(
+      "Denzel Rigaud owns those copyrights and licenses them to EXPECTEDEND LLC"
+    );
+    await page.goto("/privacy/");
+    await expect(page.locator("main")).toContainText(
+      "EXPECTEDEND LLC, as the operator of MyBibleLens™, is the data controller"
+    );
+    await page.goto("/eula/");
+    await expect(page.locator("main")).toContainText(
+      "Copyright in the MBL IP is owned by Denzel Rigaud and licensed to EXPECTEDEND LLC"
+    );
+    await page.goto("/dmca/");
+    await expect(page.locator("main")).toContainText("Copyright Contact");
   });
 
-  test("hero renders the brand title and tagline appears on the page", async ({ page }) => {
+  test("hero shows the brand title and the first ever Scripture Canvas line", async ({ page }) => {
     await page.goto("/");
     await waitForPageReady(page);
     await expect(page.locator(".hero-title")).toHaveText(/MyBibleLens/);
-    // Tagline lives above the store CTAs (moved out of hero) — still classed .hero-tagline.
-    await expect(page.locator(".hero-tagline")).toContainText(
-      "Bringing you closer to God in an exciting and easy way!"
+    await expect(page.locator(".hero-tagline")).toHaveText(
+      "The first ever Scripture Canvas. Your Bible, on an endless canvas."
     );
-  });
-
-  test("hero eyebrow announces the Sanctuary App for Christianity", async ({ page }) => {
-    await page.goto("/");
-    await waitForPageReady(page);
-    const eyebrow = page.locator(".hero-eyebrow");
-    await expect(eyebrow).toContainText(/sanctuary app for christianity/i);
-    await expect(eyebrow).toContainText("Sanctuary App for Christianity");
+    await expect(page.locator(".hero-eyebrow, .hero-lead")).toHaveCount(0);
+    await expect(page.locator(".hero")).not.toContainText("Bringing you closer to God");
   });
 
   test("live demo iframes render in order without nested scrolling", async ({ page }) => {
@@ -324,9 +323,8 @@ test.describe("MyBibleLens marketing site — smoke", () => {
   test("billing disclosure covers the subscriptions and keeps earlier storage commitments", async ({
     page,
   }) => {
-    await page.goto("/legal.html#refund");
-    await waitForPageReady(page);
-    const body = (await page.locator("body").textContent()) ?? "";
+    await page.goto("/refunds/");
+    const body = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, " ");
 
     expect(body).toContain("Cloud 20");
     expect(body).toContain("Cloud 50");
@@ -338,7 +336,8 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     expect(body).not.toMatch(/Storage Pack \+10 GB|Storage Pack \+50 GB|\$12\.99|\$49\.99/i);
 
     // Plus, Group and Church renew; Apple's auto-renewal facts are stated. Prices stay in the app.
-    const terms = (await page.locator("#subscription-disclosure").textContent()) ?? "";
+    await page.goto("/subscriptions/");
+    const terms = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, " ");
     for (const plan of ["Plus", "Group", "Church"]) expect(terms).toContain(plan);
     expect(terms).toContain("renews automatically");
     expect(terms).toContain("Deleting your MyBibleLens account does not cancel a subscription");
@@ -348,15 +347,48 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     expect(terms).not.toMatch(/\$\d/);
   });
 
+  test("each policy has its own simple page and old links still land", async ({ page }) => {
+    const pages = {
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
+      eula: "End User License Agreement",
+      subscriptions: "Subscription Terms",
+      refunds: "Purchases and Refunds",
+      ai: "AI & Content Disclosure",
+      cookies: "Cookie Policy",
+      "acceptable-use": "Acceptable Use Policy",
+      dmca: "DMCA Copyright Policy",
+      accessibility: "Accessibility Statement",
+      security: "Vulnerability Disclosure Policy",
+      "delete-account": "Delete Your MyBibleLens Account",
+      support: "Support",
+    };
+    for (const [slug, title] of Object.entries(pages)) {
+      await page.goto(`/${slug}/`);
+      await expect(page.locator("h1")).toHaveText(title);
+      await expect(page.locator(".meta").first()).toContainText("Updated");
+    }
+    for (const [old, slug] of [
+      ["privacy", "privacy"],
+      ["subscription-disclosure", "subscriptions"],
+      ["refund", "refunds"],
+      ["ai-disclosure", "ai"],
+    ]) {
+      await page.goto(`/legal.html#${old}`);
+      await expect(page).toHaveURL(new RegExp(`/${slug}/$`));
+    }
+    await page.goto("/legal.html#eula-9");
+    await expect(page).toHaveURL(/\/eula\/#eula-9$/);
+  });
+
   test("delete account page shows the Google Play deletion steps", async ({ page }) => {
+    // Google Play lists legal.html#delete-account; it must land on the new page.
     await page.goto("/legal.html#delete-account");
-    await waitForPageReady(page);
-    const section = page.locator("#delete-account");
-    await expect(section).toBeVisible();
+    await expect(page).toHaveURL(/\/delete-account\/$/);
+    const section = page.locator("main");
     await expect(section).toContainText("Delete my account");
     await expect(section).toContainText("privacy@mybiblelens.us");
     await expect(section).toContainText("EXPECTEDEND LLC");
-    await expect(page.locator("#privacy")).toBeHidden();
   });
 
   test("footer legal links are readable (contrast guard)", async ({ page }) => {

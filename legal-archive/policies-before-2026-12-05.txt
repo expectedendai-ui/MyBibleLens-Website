@@ -1349,7 +1349,7 @@
           <div class="address-block">
             <p><strong>MyBibleLens™</strong></p>
             <p>Attn: Denzel Rigaud, Founder</p>
-            <p>EXPECTEDEND LLC, 3601 N Military Trail, Boca Raton, FL 33431</p>
+            <p>EXPECTEDEND LLC (street address removed December 15, 2026)</p>
             <p>For all inquiries, please use the <a href="#support" onclick="showSection('support')" style="color:#b6751d;font-weight:600;">contact form above</a>.</p>
           </div>
 
@@ -2103,7 +2103,7 @@
             <div class="address-block">
               <p><strong>MyBibleLens™</strong></p>
               <p>Operated by Denzel Rigaud</p>
-              <p>Developer: EXPECTEDEND LLC, 3601 N Military Trail, Boca Raton, FL 33431</p>
+              <p>Developer: EXPECTEDEND LLC (street address removed December 15, 2026)</p>
               <p>General Support: <a href="mailto:info@mybiblelens.us" style="color:#b6741d;">info@mybiblelens.us</a></p>
               <p>Legal Correspondence: <a href="mailto:legal@mybiblelens.us" style="color:#b6741d;">legal@mybiblelens.us</a></p>
               <p>Website: <a href="https://mybiblelens.us" style="color:#b6741d;">mybiblelens.us</a></p>
@@ -2121,7 +2121,7 @@
               <li><strong>Product Claims:</strong> EXPECTEDEND LLC, not Apple, is responsible for addressing any claims by you or a third party relating to the Application or your possession and use of it, including product liability claims, claims that the Application fails to conform to a legal or regulatory requirement, and claims under consumer protection, privacy, or similar laws.</li>
               <li><strong>Intellectual Property Rights:</strong> If a third party claims that the Application or your possession and use of it infringes that party's intellectual property rights, EXPECTEDEND LLC, not Apple, is solely responsible for investigating, defending, settling, and discharging the claim.</li>
               <li><strong>Legal Compliance:</strong> You represent and warrant that you are not located in a country subject to a U.S. Government embargo or designated as a "terrorist supporting" country, and that you are not on any U.S. Government list of prohibited or restricted parties.</li>
-              <li><strong>Developer Name and Address:</strong> EXPECTEDEND LLC, 3601 N Military Trail, Boca Raton, FL 33431. Send questions, complaints, or claims about the Application to that address or to <a href="mailto:legal@mybiblelens.us" style="color:#b6741d;">legal@mybiblelens.us</a>.</li>
+              <li><strong>Developer Name and Address:</strong> EXPECTEDEND LLC (street address removed December 15, 2026). Send questions, complaints, or claims about the Application to that address or to <a href="mailto:legal@mybiblelens.us" style="color:#b6741d;">legal@mybiblelens.us</a>.</li>
               <li><strong>Third-Party Terms:</strong> You must comply with applicable third-party terms when you use the Application, such as your wireless data service agreement.</li>
               <li><strong>Third-Party Beneficiary:</strong> Apple and its subsidiaries are third-party beneficiaries of this Agreement. Once you accept it, Apple has the right, and is deemed to have accepted the right, to enforce it against you as a third-party beneficiary.</li>
             </ul>

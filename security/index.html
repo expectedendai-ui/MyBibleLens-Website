@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Vulnerability Disclosure Policy | MyBibleLens</title>
+    <meta
+      name="description"
+      content="The security of our users&#x27; data is a top priority. If you are a security researcher and have identified a potential vulnerability in MyBibleLens™ (the"
+    />
+    <link rel="canonical" href="https://mybiblelens.us/security/" />
+    <meta name="theme-color" content="#17110c" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/legal-pages.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+      <a class="brand" href="/" aria-label="MyBibleLens home">
+        <img src="/apple-touch-icon.png" alt="" width="28" height="28" />
+        <span>MyBibleLens</span>
+      </a>
+      <div class="bar__end">
+        <a class="pill" href="/#download">Get the app</a>
+        <details class="menu">
+          <summary aria-label="All policies"><span aria-hidden="true"></span></summary>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/eula/">EULA</a></li>
+            <li><a href="/subscriptions/">Subscription Terms</a></li>
+            <li><a href="/refunds/">Billing &amp; Refunds</a></li>
+            <li><a href="/ai/">AI Disclosure</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/acceptable-use/">Acceptable Use</a></li>
+            <li><a href="/dmca/">DMCA</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+            <li><a href="/security/" aria-current="page">Security</a></li>
+            <li><a href="/delete-account/">Delete Your Account</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+    <main id="content" class="doc">
+      <h1>Vulnerability Disclosure Policy</h1>
+      <p class="meta">Updated December 15, 2026 · 2 min read · Effective April 28, 2026</p>
+      <p class="meta meta--note">
+        Also reachable at <a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a
+        >.
+      </p>
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label">On this page</p>
+        <ol>
+          <li><a href="#1-reporting-channel">1. Reporting Channel</a></li>
+          <li><a href="#2-what-to-include">2. What to Include</a></li>
+          <li><a href="#3-what-we-ask">3. What We Ask</a></li>
+          <li><a href="#4-safe-harbor">4. Safe Harbor</a></li>
+          <li><a href="#5-acknowledgment-recognition">5. Acknowledgment &amp; Recognition</a></li>
+          <li><a href="#6-out-of-scope">6. Out of Scope</a></li>
+        </ol>
+      </nav>
+      <article class="body">
+        <div class="legal-intro">
+          <p>
+            The security of our users' data is a top priority. If you are a security researcher and have identified a potential
+            vulnerability in MyBibleLens™ (the website, web app, mobile app, or supporting infrastructure), we welcome your responsible
+            disclosure.
+          </p>
+        </div>
+
+        <div class="legal-section" id="sec-1">
+          <h2 id="1-reporting-channel">
+            <a class="anchor" href="#1-reporting-channel" aria-label="Link to this section">#</a>1. Reporting Channel
+          </h2>
+          <ul class="legal-list">
+            <li>
+              <strong>Primary email:</strong>
+              <a href="mailto:security@mybiblelens.us" style="color: #b6741d">security@mybiblelens.us</a> with subject line "Security
+              Vulnerability Report."
+            </li>
+            <li>
+              <strong>Machine-readable record:</strong> Our <code>security.txt</code> file is available at
+              <a href="/.well-known/security.txt" style="color: #b6741d">/.well-known/security.txt</a> and follows RFC 9116.
+            </li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="sec-2">
+          <h2 id="2-what-to-include">
+            <a class="anchor" href="#2-what-to-include" aria-label="Link to this section">#</a>2. What to Include
+          </h2>
+          <ul class="legal-list">
+            <li>A clear description of the vulnerability, including affected URL, endpoint, or component.</li>
+            <li>Steps to reproduce, ideally with sample requests, payloads, or proof-of-concept.</li>
+            <li>Your assessment of impact and any suggested remediation.</li>
+            <li>Whether you intend to publish a write-up after disclosure, and if so, your preferred timeline.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="sec-3">
+          <h2 id="3-what-we-ask"><a class="anchor" href="#3-what-we-ask" aria-label="Link to this section">#</a>3. What We Ask</h2>
+          <ul class="legal-list">
+            <li><strong>Test against your own account only.</strong> Do not access, modify, or delete other users' data.</li>
+            <li>
+              <strong>Avoid disruption.</strong> No denial-of-service testing, automated mass scanning, or resource-exhaustion attacks.
+            </li>
+            <li><strong>Do not exfiltrate.</strong> If you incidentally encounter user data, stop testing and report it immediately.</li>
+            <li>
+              <strong>Reasonable disclosure window.</strong> Please give us a reasonable opportunity to investigate and remediate before any
+              public disclosure (typically 90 days, unless otherwise agreed).
+            </li>
+            <li>
+              <strong>Comply with the law.</strong> All testing must comply with applicable computer-misuse laws (CFAA and equivalents).
+            </li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="sec-4">
+          <h2 id="4-safe-harbor"><a class="anchor" href="#4-safe-harbor" aria-label="Link to this section">#</a>4. Safe Harbor</h2>
+          <p>
+            MBL will not pursue legal action against good-faith security research that adheres to this policy. Accidental, good-faith
+            violations of this policy that you report promptly will not be the basis for legal action by MBL. This safe-harbor commitment is
+            offered by MBL only and does not bind third parties (such as our infrastructure providers); we encourage you to also review the
+            policies of any affected third parties.
+          </p>
+        </div>
+
+        <div class="legal-section" id="sec-5">
+          <h2 id="5-acknowledgment-recognition">
+            <a class="anchor" href="#5-acknowledgment-recognition" aria-label="Link to this section">#</a>5. Acknowledgment &amp;
+            Recognition
+          </h2>
+          <p>
+            We aim to acknowledge security reports within 24–48 hours and to provide an initial triage response within 5 business days,
+            though response times may be extended during high-volume periods or holidays. Researchers who report valid, previously unknown
+            vulnerabilities and act in compliance with this policy may, with their consent, be acknowledged on a Security Hall of Fame page
+            once we establish one. MBL does not currently operate a paid bug-bounty program.
+          </p>
+        </div>
+
+        <div class="legal-section" id="sec-6">
+          <h2 id="6-out-of-scope"><a class="anchor" href="#6-out-of-scope" aria-label="Link to this section">#</a>6. Out of Scope</h2>
+          <ul class="legal-list">
+            <li>Issues affecting only outdated browsers or unsupported software versions.</li>
+            <li>Self-XSS that requires the victim to paste payloads into their own console.</li>
+            <li>Findings that rely on social engineering of MBL personnel.</li>
+            <li>Theoretical vulnerabilities without demonstrable impact.</li>
+            <li>
+              Issues in third-party services (Apple, Google, Supabase, Sentry, Cloudflare) which should be reported directly to those
+              providers.
+            </li>
+          </ul>
+        </div>
+      </article>
+    </main>
+    <footer class="foot">
+      <nav aria-label="Policies">
+        <a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/eula/">EULA</a
+        ><a href="/subscriptions/">Subscription Terms</a><a href="/refunds/">Billing &amp; Refunds</a><a href="/ai/">AI Disclosure</a
+        ><a href="/cookies/">Cookie Policy</a><a href="/acceptable-use/">Acceptable Use</a><a href="/dmca/">DMCA</a
+        ><a href="/accessibility/">Accessibility</a><a href="/security/">Security</a><a href="/support/">Support</a>
+      </nav>
+      <p>© 2026 EXPECTEDEND LLC. MyBibleLens™. Questions: <a href="mailto:info@mybiblelens.us">info@mybiblelens.us</a></p>
+    </footer>
+    <script>
+      // Land on the linked section after the fonts load (the page grows as they swap in).
+      (function () {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var el = id && document.getElementById(id);
+        if (!el || !document.fonts) return;
+        document.fonts.ready.then(function () {
+          el.scrollIntoView({ block: "start", behavior: "instant" });
+        });
+      })();
+    </script>
+  </body>
+</html>
