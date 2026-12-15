@@ -287,18 +287,19 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     expect(body, "Infinite Canvas is now Scripture Canvas").not.toMatch(/Infinite Canvas/i);
   });
 
-  test("Free and Lifetime are named without a price", async ({ page }) => {
+  test("Free and Plus are named without a price", async ({ page }) => {
     await page.goto("/");
     await waitForPageReady(page);
     const answer = page.locator("#free .faq-item__a");
     await expect(page.locator("#free .faq-item__q")).toHaveText("Is MyBibleLens free?");
     await expect(answer).toContainText("Free includes");
-    await expect(answer).toContainText("Lifetime is a one-time purchase");
+    await expect(answer).toContainText("Plus is an optional monthly or yearly plan");
+    await expect(answer).toContainText("A Lifetime bought earlier keeps everything");
     const text = (await answer.textContent()) ?? "";
     expect(text, "no price in the plan answer").not.toMatch(
       /\$|\d+\s?(USD|dollars?)|per (month|year)/i
     );
-    await expect(page.locator("#sermon .eyebrow .plan-tag")).toHaveText("Part of Lifetime");
+    await expect(page.locator("#sermon .eyebrow .plan-tag")).toHaveText("Free to make");
     await expect(page.locator("body")).not.toContainText(/upgrade/i);
   });
 
@@ -320,7 +321,7 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     }
   });
 
-  test("billing disclosure covers Lifetime where offered and keeps earlier storage commitments", async ({
+  test("billing disclosure covers the subscriptions and keeps earlier storage commitments", async ({
     page,
   }) => {
     await page.goto("/legal.html#refund");
@@ -329,16 +330,19 @@ test.describe("MyBibleLens marketing site — smoke", () => {
 
     expect(body).toContain("Cloud 20");
     expect(body).toContain("Cloud 50");
-    expect(body).toContain("Where your version of the app offers it");
+    expect(body).toContain("Where your version of the app offers them");
     expect(body).toContain("end of the current paid period");
     expect(body).toContain("new uploads pause");
     expect(body).toContain("never automatically deleted");
     expect(body).toContain("Deleting an account does not cancel a subscription");
     expect(body).not.toMatch(/Storage Pack \+10 GB|Storage Pack \+50 GB|\$12\.99|\$49\.99/i);
 
-    // No subscription is sold; Apple's auto-renewal facts stay for subscriptions bought earlier. Prices stay in the app.
+    // Plus, Group and Church renew; Apple's auto-renewal facts are stated. Prices stay in the app.
     const terms = (await page.locator("#subscription-disclosure").textContent()) ?? "";
-    expect(terms).toContain("sells no subscriptions");
+    for (const plan of ["Plus", "Group", "Church"]) expect(terms).toContain(plan);
+    expect(terms).toContain("renews automatically");
+    expect(terms).toContain("Deleting your MyBibleLens account does not cancel a subscription");
+    expect(terms).toContain("Lifetime is no longer sold");
     expect(terms).toContain("cancelled at least 24 hours before the end of the current period");
     expect(terms).not.toContain("Church Pool");
     expect(terms).not.toMatch(/\$\d/);
