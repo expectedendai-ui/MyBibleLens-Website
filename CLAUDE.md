@@ -72,7 +72,7 @@ part of Lifetime. Purchase terms live only in legal.html, which is edited separa
   through the "Leaving the app" confirm. The viewer page shows pictures only, so it never carries those links.
 - The island bar has five stops: Home, Scripture Canvas, Sermon, Journey, Apostle Profile. Zoom Canvas and Flow are gone.
 - The Bible is built in: KJV, WEB and BSB offline, 18 more Bibles fetched book by book on first read and kept on the device (eBible.org).
-- AI study aids exist in the app code but the server switch is off: never mention AI on the landing page.
+- The app has no AI features (the AI study aids were removed on 2026-12-17, app PR #656): never mention AI on the landing page.
 - Android is in a Google Play closed test: leave it off the page until it is public. Never write "coming soon".
 - The app has 44 languages.
 

@@ -1,3 +1,26 @@
+# Legal source update: December 17, 2026 (AI study aids removed)
+
+For app PR #656 (the AI study aids, "Describe it, get a deck" and the Anthropic API are removed; the owner deleted the
+provider key). Plain-language drafting, not legal advice; the owner reviews it. No archive file was added this time:
+the prior text is the December 15 pages in git (commit 69b743a). Updated is December 17, 2026 on Privacy, Terms, EULA,
+Acceptable Use, Cookies, Delete Your Account and AI Disclosure; no other policy changed.
+
+- App-version notice (Privacy, Terms, EULA, Acceptable Use, Cookies): the "optional AI study aids, switched off" sentence
+  now says the app no longer offers them and nothing is sent to an AI provider.
+- Privacy: section 4 is now "Earlier Versions" (same number, same `#priv-3` anchor, new heading link
+  `#4-earlier-versions`). What is sent, what comes back and the consent paragraphs are gone. Anthropic is removed from
+  Service Providers. The records the retired aids left (`canvas_ai_uses`, `canvas_ai_consents`, `canvas_ai_reports`)
+  are still disclosed, because app PR #656 keeps those tables and account deletion still clears them.
+- Terms: sections 3, 4, 5 and 6 no longer describe study aids "if we turn them on". No section was added or removed.
+- EULA: section 6 is now "Study Content, Crisis Resources & Doctrinal Neutrality" (same number, same `#eula-6`).
+  Sections 4, 5.3, 6.1, 6.2, 7 and 13 no longer describe the study aids or name Anthropic.
+- Acceptable Use: section 5 keeps its number and title; the "Study use only" rule (weekly allowance) is removed.
+- AI Disclosure (`/ai/`): kept as a page, now says the app has no AI features. The AI-made sticker artwork notice stays.
+- Left in place on purpose: the disclaimers about AI output from earlier versions, "No AI Training", AI-generated
+  content rules for what users share, and the artwork notice. They are still true and protect the owner.
+- **Owner to decide:** the app records Terms acceptance as version `2026-11-21` (`CURRENT_TERMS_VERSION`). No page on
+  this site prints that string, so nothing here changes it. The Terms page date is now December 17, 2026.
+
 # Legal source update: December 5, 2026 (Scripture Seals on profiles)
 
 For app main b4e6eba4 (Scripture Seals on profiles, favorite verse). Plain-language drafting, not legal advice; the
