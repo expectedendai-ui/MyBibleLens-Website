@@ -105,6 +105,29 @@ test.describe("Sermon Deck public viewer", () => {
     await expect(page.locator("#count")).toHaveText("Slide 3 of 3");
   });
 
+  test("goes black with the presenter, and comes back with them", async ({ page }) => {
+    let black = true;
+    await mockSupabase(page, {
+      view: viewAnswer({ live: true, n: 1, black: true }),
+      position: () => ({ v: 1, live: true, n: 1, black }),
+    });
+    await page.clock.install();
+    await page.goto(`/deck/#${TOKEN}`);
+    const slide = page.locator("#slide");
+    await expect(slide).toHaveAttribute("alt", "The presenter made the screen black");
+    await expect(slide).toHaveCSS("filter", "brightness(0)");
+    await expect(page.locator("#live-chip")).toBeVisible();
+    // Looking back on their own shows the slide they picked; Follow goes dark again.
+    await page.locator("#prev").click();
+    await expect(slide).toHaveCSS("filter", "none");
+    await page.locator("#follow").click();
+    await expect(slide).toHaveCSS("filter", "brightness(0)");
+    black = false;
+    await page.clock.runFor(6000);
+    await expect(slide).toHaveCSS("filter", "none");
+    await expect(slide).toHaveAttribute("alt", "Slide 2 of 3");
+  });
+
   test("says the link is off when the owner turns it off, and stops asking", async ({ page }) => {
     let on = true;
     const calls = await mockSupabase(page, {
