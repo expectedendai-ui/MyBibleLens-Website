@@ -2,7 +2,8 @@
 //
 // Two calls, both to the app's own Supabase project with its public (publishable) key:
 //   POST /functions/v1/deck-public {action: "view", token}  -> title, version, live place, 15 minute picture addresses
-//   POST /rest/v1/rpc/get_public_deck_position {p_token}   -> {v, live, n}, or null once the owner turns the link off
+//   POST /rest/v1/rpc/get_public_deck_position {p_token}   -> {v, live, n, black}, or null once the owner turns the link off
+// While the presenter has the screen black, a viewer who follows sees a black slide too (December 22, 2026).
 // The position is polled every 4 s while the presenter is live and every 20 s otherwise, and not at all while the
 // tab is hidden. The pictures are fetched again when the owner updates the slides or the addresses near expiry.
 (function () {
@@ -18,6 +19,7 @@
     return document.getElementById(id);
   };
   var viewer = el("viewer");
+  var stage = el("stage");
   var img = el("slide");
   var message = el("message");
   var controls = el("controls");
@@ -37,6 +39,7 @@
     version: 0,
     live: false,
     liveIndex: null,
+    black: false,
     follow: true,
     expiresAt: 0,
     timer: null,
@@ -114,7 +117,12 @@
       }
       img.hidden = false;
     }
-    img.alt = "Slide " + (state.index + 1) + " of " + total;
+    // Someone who looks back on their own keeps their slide; only the followed one goes dark.
+    var dark = state.live && state.follow && state.black;
+    stage.classList.toggle("is-black", dark);
+    img.alt = dark
+      ? "The presenter made the screen black"
+      : "Slide " + (state.index + 1) + " of " + total;
     count.textContent = "Slide " + (state.index + 1) + " of " + total;
     prev.disabled = state.index === 0;
     next.disabled = state.index === total - 1;
@@ -129,6 +137,7 @@
   function applyPosition(position) {
     state.live = position.live === true;
     state.liveIndex = typeof position.n === "number" ? position.n : null;
+    state.black = position.black === true;
     if (state.live && state.follow && state.liveIndex !== null) state.index = state.liveIndex;
     if (!state.live) state.follow = true;
   }
