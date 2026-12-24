@@ -25,6 +25,12 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     expect(errors, `Console errors detected:\n${errors.join("\n")}`).toHaveLength(0);
   });
 
+  test("the first screen's words are dark on a light board", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#hero")).toHaveClass(/\bday\b/);
+    await expect(page.locator("#hero .hero-tagline")).toHaveCSS("color", "rgb(61, 43, 31)");
+  });
+
   test("the page opens in the visitor's language with no pop-up", async ({ browser, baseURL }) => {
     for (const [locale, name, join] of [
       ["es-MX", "Español", "Unirme a la lista de espera"],
