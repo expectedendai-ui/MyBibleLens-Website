@@ -37,7 +37,6 @@
         "slogan": "The Sanctuary App for Christianity",
         "disambiguatingDescription": "What this app will never have: No Algorithm, nothing deciding what you see or when you see it. No Explore Feed, no rabbit holes, no comparison traps. No Companion, 'Companion' is a sugarcoat; this app isn't your friend, God is. Go to your church, your pastor, your friends and family, the people who actually love you. No Selling Your Data, your prayers aren't a product. Just an efficient tool to grow your faith with God.",
         "url": "https://mybiblelens.us/",
-        "installUrl": "https://apps.apple.com/us/app/mybiblelens/id6764069602",
         "operatingSystem": "iOS, iPadOS",
         "applicationCategory": "LifestyleApplication",
         "applicationSubCategory": "Bible Study",
@@ -85,7 +84,9 @@
         "copyrightYear": 2026,
         "sameAs": [
           "https://www.instagram.com/mybiblelens/",
-          "https://apps.apple.com/us/app/mybiblelens/id6764069602",
+          "https://www.youtube.com/@MyBibleLensTV",
+          "https://www.tiktok.com/@mybiblelensapp",
+          "https://www.pinterest.com/supportmybiblelens/",
           "https://www.wikidata.org/wiki/Q141251174"
         ],
         "featureList": "Scripture Canvas, an endless canvas for verses, notes, connectors, stickers, landscapes and Sacred Layouts; the Bible built in, with KJV, WEB and BSB offline and 18 more Bibles that come in book by book; Scripture notes and Bubbles; turning cards; the LED pen; the Lasso and Lasso Vault; bringing in PowerPoint slides; a Path of frames you present as a flight; the Canvas guide; shared canvases with your fellowship; Sermon Deck slides with presenter view, notes, a talk timer, music and live following; Journey reading plans with reading reminders and Home Screen widgets; Home with friends, groups and invitations; Friends & Fellowship by Kingdom ID; Today's Illumination focus timer with a Lock Screen Live Activity on iPhone; 16 themes; 44 languages; sync across iPhone and iPad"
@@ -1652,11 +1653,6 @@
         line-height: 1.2;
         color: #f5f2ed;
       }
-      .lang-modal__sub {
-        margin: 0 0 1.4rem;
-        font-size: 0.9rem;
-        color: rgba(245, 242, 237, 0.62);
-      }
       .lang-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1693,34 +1689,6 @@
       .lang-opt__name {
         font-weight: 600;
       }
-      .lang-more-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        margin: 0 auto 0.9rem;
-        padding: 0.4rem 0.6rem;
-        font-size: 0.85rem;
-        color: #d4921f;
-      }
-      .lang-more {
-        display: none;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.45rem;
-        margin-bottom: 1.1rem;
-      }
-      .lang-more.is-open {
-        display: grid;
-      }
-      .lang-more .lang-opt {
-        font-size: 0.88rem;
-        padding: 0.55rem 0.7rem;
-      }
-      .lang-modal__hint {
-        display: block;
-        margin-top: 0.4rem;
-        font-size: 0.72rem;
-        color: rgba(245, 242, 237, 0.4);
-      }
       .lang-modal__close {
         position: absolute;
         top: 0.7rem;
@@ -1733,29 +1701,6 @@
       }
       .lang-modal__close:hover {
         color: #f0c850;
-      }
-      .lang-globe {
-        position: fixed;
-        left: 18px;
-        bottom: 18px;
-        z-index: 3500;
-        width: 46px;
-        height: 46px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #1a1008;
-        background: radial-gradient(circle at 35% 30%, #f0c850, #d4921f 70%);
-        border-radius: 50%;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-        transition: transform 180ms var(--ease);
-      }
-      .lang-globe:hover {
-        transform: scale(1.08);
-      }
-      .lang-globe svg {
-        width: 24px;
-        height: 24px;
       }
       @media (max-width: 380px) {
         .lang-grid {
@@ -1774,9 +1719,6 @@
         width: 38px;
         height: 38px;
         margin-bottom: 0.75rem;
-      }
-      .lang-modal__sub {
-        margin-bottom: 1rem;
       }
       .lang-grid,
       .lang-modal .lang-grid {
@@ -1830,6 +1772,7 @@
     <meta name="p:domain_verify" content="fcc84485f118ab69e8291f3d9cd783b4" />
     <meta name="google-site-verification" content="1UZX6BWd9tRuMzYaLRNobLBcQ1MhGMlOSJjnUV3J1xU" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/live/mbl-live.css" />
   </head>
   <body>
     <!-- Scroll-progress halo: a thin gold meter at the very top of the page -->
@@ -1852,6 +1795,7 @@
           <a href="#journey" data-target="journey" data-i18n="nav.journey">Journey</a>
           <a href="#faq" data-target="faq" data-i18n="nav.faq">FAQ</a>
           <a href="legal.html#about" data-i18n="nav.about">About</a>
+          <a href="#hero" class="nav-join" data-i18n="wl.join">Join the waitlist</a>
         </nav>
         <button
           class="floating-nav__menu-toggle"
@@ -1876,100 +1820,91 @@
         <a href="#illumination">Today's Illumination</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <a href="legal.html#about">About</a>
+        <a href="#hero" data-i18n="wl.join">Join the waitlist</a>
       </nav>
     </header>
 
     <main>
       <!-- ===== HERO ===== -->
-      <section class="hero" id="hero">
-        <div class="hero-particles" aria-hidden="true"></div>
-        <img
-          class="hero-sticker"
-          src="mockups/assets/canvas/stickers/3d/06-dove.webp"
-          alt=""
-          aria-hidden="true"
-          style="--s: 84px; left: 1.5%; top: 4%; --r: -8deg"
-        />
-        <img
-          class="hero-sticker"
-          src="mockups/assets/canvas/stickers/renaissance/07-lion.webp"
-          alt=""
-          aria-hidden="true"
-          style="--s: 78px; left: 44%; top: 5%; --r: 6deg; --d: -3s"
-        />
-        <img
-          class="hero-sticker"
-          src="mockups/assets/canvas/stickers/3d/71-crown-life.webp"
-          alt=""
-          aria-hidden="true"
-          style="--s: 60px; right: 2%; top: 4%; --r: 8deg; --d: -5s"
-        />
-        <img
-          class="hero-sticker"
-          src="mockups/assets/canvas/stickers/3d/75-lamp.webp"
-          alt=""
-          aria-hidden="true"
-          style="--s: 64px; left: 2%; bottom: 3%; --r: -5deg; --d: -2s"
-        />
-
-        <div class="container hero__grid">
-          <div class="hero-content">
-            <h1 class="hero-title notranslate" translate="no">MyBibleLens<span class="tm">™</span></h1>
-            <p class="hero-tagline" data-i18n="hero.tagline">The first ever Scripture Canvas.</p>
-            <div class="badges" aria-label="Download MyBibleLens">
-              <a
-                href="https://apps.apple.com/us/app/mybiblelens/id6764069602"
-                target="_blank"
-                rel="noopener"
-                class="app-badge"
-                aria-label="Download MyBibleLens on the App Store"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
-                  />
-                </svg>
-                App Store
-              </a>
-              <a
-                href="https://www.instagram.com/mybiblelens/"
-                target="_blank"
-                rel="noopener"
-                class="app-badge app-badge--instagram"
-                aria-label="Follow MyBibleLens on Instagram"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.3-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.3.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.3.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.3-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-2.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"
-                  />
-                </svg>
-                Instagram
+      <!-- data-check: the public Turnstile site key. The secret one lives only in Cloudflare. -->
+      <section class="hero wl" id="hero" data-join="https://join.mybiblelens.us/" data-check="0x4AAAAAAG_6YgMEYE9yFu5O">
+        <div class="wl-stage" aria-hidden="true"></div>
+        <div class="wl-top">
+          <button class="wl-pause" type="button" aria-label="Pause the moving board"></button>
+          <button class="lang-btn notranslate" translate="no" id="lang-globe" type="button" data-lang-open aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18" /></svg
+            ><span class="lang-now">English</span>
+          </button>
+        </div>
+        <div class="wl-hub">
+          <h1 class="hero-title notranslate" translate="no">MyBibleLens<span class="tm">™</span></h1>
+          <p class="hero-tagline" data-i18n="hero.tagline">The first ever Scripture Canvas.</p>
+          <div class="wl-form">
+            <form novalidate>
+              <div class="wl-row">
+                <input
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  maxlength="254"
+                  required
+                  data-i18n-ph="wl.ph"
+                  placeholder="Your email"
+                  aria-label="Your email"
+                />
+                <button type="submit" data-i18n="wl.join">Join the waitlist</button>
+              </div>
+              <div class="wl-check"></div>
+              <p class="wl-bad" role="alert" data-i18n="wl.bad" hidden>Please check your email address.</p>
+              <p class="wl-age" style="margin-top: 0.7rem">
+                <a href="/privacy/" data-i18n="wl.priv">Privacy Policy</a>
+              </p>
+            </form>
+            <div class="wl-done" hidden>
+              <h2 tabindex="-1" data-i18n="wl.done">You're on the list!</h2>
+              <p class="wl-spot" data-i18n="wl.spot">You're number <b>214</b> in line.</p>
+              <p class="wl-cute">
+                <span data-i18n="wl.cute">Good news is sweeter with friends. Share it with yours!</span> <span aria-hidden="true">💛</span>
+              </p>
+              <p class="wl-inv" data-i18n="wl.inv">Invite your Bible study group and move up.</p>
+              <div class="wl-btns">
+                <button class="wl-share" type="button" data-i18n="wl.share">Share with friends</button>
+                <button class="wl-copy" type="button" data-i18n="wl.copy">Copy my link</button>
+              </div>
+              <a class="wl-follow" href="https://www.instagram.com/mybiblelens/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ig-mark" /></svg>
+                <span data-i18n="wl.follow">Follow @mybiblelens for live updates</span>
               </a>
             </div>
-            <p class="repo-coming-soon" data-i18n="hero.availability">Available now on iPhone &amp; iPad</p>
+            <div class="wl-goal" hidden>
+              <p class="wl-hit" role="status" hidden></p>
+              <div class="wl-bar" aria-hidden="true"><i></i></div>
+              <p class="wl-nums"><b class="wl-in"></b><span class="wl-to"></span></p>
+              <p class="wl-big"></p>
+            </div>
           </div>
-
-          <div class="hero-devices">
-            <figure class="ipad">
-              <img
-                src="assets/app/canvas-ipad.webp"
-                width="1600"
-                height="1112"
-                alt="A Scripture Canvas on iPad: Matthew 5:14 and Matthew 6:33 joined to illustrated notes for Blessing, Mercy, Peace and Love, with a dove, a lamb and a church on a grass landscape"
-                fetchpriority="high"
+          <a class="wl-ig notranslate" translate="no" href="https://www.instagram.com/mybiblelens/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <linearGradient id="igc" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#f9ce34" />
+                  <stop offset="0.5" stop-color="#ee2a7b" />
+                  <stop offset="1" stop-color="#8a3ae0" />
+                </linearGradient>
+              </defs>
+              <path
+                id="ig-mark"
+                fill="url(#igc)"
+                d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.3-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.3.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.3.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.3-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-2.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"
               />
-            </figure>
-            <figure class="phone">
-              <img
-                src="assets/app/library-phone-2026-11.webp"
-                width="720"
-                height="1558"
-                alt="The Scripture Canvas library on iPhone, with the Continue card for Follow the Light and the five-stop island bar below"
-              />
-            </figure>
-            <p class="shot-note">Screens from the app, with a sample account.</p>
-          </div>
+            </svg>
+            @mybiblelens
+          </a>
         </div>
+        <a class="wl-more" href="#canvas" data-i18n="wl.more">See what's inside</a>
       </section>
 
       <!-- ===== FIVE ROOMS (the island bar) ===== -->
@@ -2058,99 +1993,85 @@
       <!-- ===== SCRIPTURE CANVAS ===== -->
       <section class="feature feature--cream section-padding" id="canvas" aria-labelledby="canvas-title">
         <div class="container">
-          <div class="feature__grid">
-            <div class="feature__copy">
-              <p class="eyebrow">Scripture Canvas</p>
-              <h2 class="section-title" id="canvas-title" data-i18n="canvas.title">
-                An endless canvas <span class="gold">for the Word.</span>
-              </h2>
-              <p class="lead">
-                Bible study is not a straight line. On Scripture Canvas a verse sits next to a note, a photo, a pin, a sticker and the verse
-                it reminds you of, with room to keep going in every direction.
-              </p>
-              <ul class="tools">
-                <li class="tool">
-                  <b>Verse</b><span>Pick the passage and the Bible, and a live Scripture card lands on your board.</span>
-                </li>
-                <li class="tool">
-                  <b>Note</b><span>Plain notes, Scripture notes or speech Bubbles. Some words come alive with their own art.</span>
-                </li>
-                <li class="tool">
-                  <b>Connect</b><span>Join cards with connectors that stay attached as you move your ideas around.</span>
-                </li>
-                <li class="tool">
-                  <b>Pencil, Highlight, Neon</b><span>Write clean lines, lay down see-through colour, or glow with the LED pen.</span>
-                </li>
-                <li class="tool">
-                  <b>Lasso</b><span>Circle a whole idea and move it as one, or keep it in your private Lasso Vault.</span>
-                </li>
-                <li class="tool">
-                  <b>Turn and arrange</b><span>Twist a card to any angle, align and tidy, or wrap a study in a frame.</span>
-                </li>
-                <li class="tool">
-                  <b>Art</b><span>46 Sacred Layouts, 1,119 original stickers in seven art styles and 68 landscapes.</span>
-                </li>
-                <li class="tool">
-                  <b>Bring in slides</b
-                  ><span>A PowerPoint file becomes notes and verse cards. It is read on your phone, never uploaded.</span>
-                </li>
-              </ul>
-              <p class="plan-note">
-                Free includes the Lasso, the LED pen, shapes, symbols and 3D stickers. Plus adds six more sticker styles, Theme Match, every
-                landscape and the Sacred Layouts.
-              </p>
+          <div class="center">
+            <p class="eyebrow">Scripture Canvas</p>
+            <h2 class="section-title" id="canvas-title" data-i18n="canvas.title">
+              An endless canvas <span class="gold">for the Word.</span>
+            </h2>
+            <p class="lead">
+              Bible study is not a straight line. On Scripture Canvas a verse sits next to a note, a photo, a pin, a sticker and the verse
+              it reminds you of, with room to keep going in every direction.
+            </p>
+          </div>
+          <div class="pl" id="play"></div>
+          <div class="cards2">
+            <div class="card">
+              <h3>Build a board.</h3>
+              <p>Tap what you are carrying today. Verses arrive, already connected, and the rest of the board is yours.</p>
+              <div class="bd-chips" id="build-chips" role="group" aria-label="Feelings"></div>
+              <div class="bd-stage" id="build-stage"></div>
             </div>
-            <div class="feature__media reveal">
-              <figure class="phone phone--light">
-                <img
-                  src="assets/app/canvas-path-phone.webp"
-                  width="720"
-                  height="1558"
-                  loading="lazy"
-                  alt="A Scripture Canvas on iPhone called Follow the Light: numbered frames of verses and notes joined by gold threads, with the five-stop island bar below"
+            <div class="card card--light" id="path">
+              <h3>Find it by the words.</h3>
+              <p>Can't remember where it is? Type the part you do remember.</p>
+              <div class="fv">
+                <input
+                  class="pl-find"
+                  id="find-verse"
+                  type="search"
+                  value="light"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Words from a verse"
                 />
-              </figure>
+                <p class="fv-count" id="find-count" role="status"></p>
+                <ul id="find-out" tabindex="0" aria-label="Verses found"></ul>
+              </div>
+              <p class="fv-tip">This little one looks through 29 verses. The app looks through the whole Bible.</p>
             </div>
           </div>
-
-          <div class="cards2">
-            <div class="card reveal">
-              <h3>Right where you left off.</h3>
-              <p>
-                Every canvas opens on this device right where you last were. The Continue card keeps your latest canvas at the top of
-                Scripture Canvas.
-              </p>
-              <p>
-                Step in and out with <span class="key">−</span> and <span class="key">+</span>, or tap the percentage for
-                <span class="key">100%</span> or <span class="key">Fit everything</span>.
-              </p>
-              <figure class="card__shot">
-                <img
-                  src="assets/app/zoom-menu.webp"
-                  width="720"
-                  height="394"
-                  loading="lazy"
-                  alt="The percentage menu on a canvas, with 100% and Fit everything"
-                />
-              </figure>
-            </div>
-            <div class="card card--light reveal" id="path">
-              <h3>Walk the Path.</h3>
-              <p>
-                Wrap a study in frames and tap <span class="key">Add to Path</span>. Then <span class="key">Slides</span> plays them in
-                order: the camera pulls back over your board and dives into each frame, even the ones you turned.
-              </p>
-              <p>New here? The Canvas guide explains every button, and <span class="key">Take the tour</span> walks you through it.</p>
-              <figure class="card__shot">
-                <img
-                  src="assets/app/canvas-guide.webp"
-                  width="720"
-                  height="412"
-                  loading="lazy"
-                  alt="The Canvas guide with Take the tour and its sections: Top bar, Share, View, Draw, Add, Art, Cards and Path"
-                />
-              </figure>
-            </div>
+          <div class="pl-wide">
+            <ul class="tools">
+              <li class="tool"><b>Verse</b><span>Pick the passage and the Bible, and a live Scripture card lands on your board.</span></li>
+              <li class="tool">
+                <b>Note</b><span>Plain notes, Scripture notes or speech Bubbles. Some words come alive with their own art.</span>
+              </li>
+              <li class="tool"><b>Connect</b><span>Join cards with connectors that stay attached as you move your ideas around.</span></li>
+              <li class="tool">
+                <b>Pencil, Highlight, Neon</b><span>Write clean lines, lay down see-through colour, or glow with the LED pen.</span>
+              </li>
+              <li class="tool"><b>Lasso</b><span>Circle a whole idea and move it as one, or keep it in your private Lasso Vault.</span></li>
+              <li class="tool">
+                <b>Turn and arrange</b><span>Twist a card to any angle, align and tidy, or wrap a study in a frame.</span>
+              </li>
+              <li class="tool"><b>Art</b><span>46 Sacred Layouts, 1,119 original stickers in seven art styles and 68 landscapes.</span></li>
+              <li class="tool">
+                <b>Bring in slides</b
+                ><span>A PowerPoint file becomes notes and verse cards. It is read on your phone, never uploaded.</span>
+              </li>
+              <li class="tool">
+                <b>Backgrounds</b
+                ><span>Eleven painted places for your study: night sky, still waters, golden dawn, candlelight and more.</span>
+              </li>
+              <li class="tool">
+                <b>Effects</b
+                ><span>Petals, lanterns, fireflies, doves, soft rain. Sixteen of them, drifting quietly behind your notes.</span>
+              </li>
+              <li class="tool"><b>Quiz card</b><span>Hide a word of a verse and let the room guess it.</span></li>
+              <li class="tool"><b>Present</b><span>Turn down the lights, move a spotlight and flip a card when the moment comes.</span></li>
+              <li class="tool">
+                <b>Paths</b
+                ><span
+                  >Number the pieces of your study, press Play, and the board flies from one to the next. Keep several, each with its own
+                  name and colour.</span
+                >
+              </li>
+              <li class="tool"><b>Right where you left off</b><span>Every canvas opens where you last were, on this device.</span></li>
+            </ul>
+            <p class="plan-note">
+              Free includes the Lasso, the LED pen, shapes, symbols and 3D stickers. Plus adds six more sticker styles, Theme Match, every
+              landscape and the Sacred Layouts.
+            </p>
           </div>
         </div>
       </section>
@@ -2476,31 +2397,11 @@
       </section>
 
       <!-- ===== PLATFORMS ===== -->
-      <section class="plat-section section-padding" id="platforms" aria-label="MyBibleLens platform availability">
+      <section class="plat-section wl-end section-padding" id="platforms" aria-label="Join the waitlist">
         <div class="container">
-          <p class="plat-eyebrow">Available now on iPhone &amp; iPad</p>
-          <h2 class="plat-title">One sanctuary. iPhone and iPad.</h2>
-          <p class="plat-sub">Your canvases, your decks and your Journey stay in sync across iPhone and iPad.</p>
-          <div class="plat-chips">
-            <span class="plat-chip">iPhone</span>
-            <span class="plat-chip">iPad</span>
-          </div>
-          <div class="badges">
-            <a
-              href="https://apps.apple.com/us/app/mybiblelens/id6764069602"
-              target="_blank"
-              rel="noopener"
-              class="app-badge"
-              aria-label="Get MyBibleLens on the App Store"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
-                />
-              </svg>
-              App Store
-            </a>
-          </div>
+          <h2 class="plat-title" data-i18n="wl.join">Join the waitlist</h2>
+          <p class="plat-sub">For iPhone and iPad, in 44 languages. Bring your Bible study group with you.</p>
+          <div class="wl-slot"></div>
         </div>
       </section>
 
@@ -2671,14 +2572,12 @@
             </details>
             <details class="faq-item">
               <summary>
-                <span class="faq-item__q">Where can I get the app?</span>
+                <span class="faq-item__q">How do I join?</span>
                 <span class="faq-item__chevron" aria-hidden="true">+</span>
               </summary>
               <div class="faq-item__a">
                 <p>
-                  MyBibleLens is on the
-                  <a href="https://apps.apple.com/us/app/mybiblelens/id6764069602" target="_blank" rel="noopener">App Store</a> for iPhone
-                  and iPad. Follow
+                  Add your email to the <a href="#hero">waitlist</a> and you get a place in line. Invite friends to move up. Follow
                   <a href="https://www.instagram.com/mybiblelens/" target="_blank" rel="noopener">@mybiblelens on Instagram</a>
                   to see what is new.
                 </p>
@@ -2699,9 +2598,74 @@
     </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="footer-section section-padding" id="download">
+    <footer class="footer-section section-padding" id="footer">
       <div class="container">
         <div class="footer-inner">
+          <button class="lang-btn notranslate" translate="no" type="button" data-lang-open aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18" /></svg
+            ><span class="lang-now">English</span>
+          </button>
+          <div class="social">
+            <a
+              href="https://www.instagram.com/mybiblelens/"
+              target="_blank"
+              rel="noopener"
+              aria-label="MyBibleLens on Instagram"
+              style="background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7)"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#fff"
+                  d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.3-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.3.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.3.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.3-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-2.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.youtube.com/@MyBibleLensTV"
+              target="_blank"
+              rel="noopener"
+              aria-label="MyBibleLens on YouTube"
+              style="background: #ff0000"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect fill="#fff" x="2.5" y="5.500" width="19" height="13" rx="4" />
+                <path fill="#ff0000" d="M10 9l5.200 3-5.200 3z" /></svg
+            ></a>
+            <a
+              href="https://www.tiktok.com/@mybiblelensapp"
+              target="_blank"
+              rel="noopener"
+              aria-label="MyBibleLens on TikTok"
+              style="background: #0b0b0b; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28)"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#25f4ee"
+                  transform="translate(-0.8 -0.6)"
+                  d="M16.600 5.800a4.300 4.300 0 0 1-1-2.800h-3.100v12.400a2.600 2.600 0 1 1-1.800-2.500V9.700a5.700 5.700 0 1 0 4.900 5.700V9a7.300 7.300 0 0 0 4.300 1.400V7.300a4.300 4.300 0 0 1-3.300-1.500z"
+                />
+                <path
+                  fill="#fe2c55"
+                  transform="translate(0.8 0.6)"
+                  d="M16.600 5.800a4.300 4.300 0 0 1-1-2.800h-3.100v12.400a2.600 2.600 0 1 1-1.800-2.500V9.700a5.700 5.700 0 1 0 4.900 5.700V9a7.300 7.300 0 0 0 4.300 1.400V7.300a4.300 4.300 0 0 1-3.300-1.500z"
+                />
+                <path
+                  fill="#fff"
+                  transform="translate(0 0)"
+                  d="M16.600 5.800a4.300 4.300 0 0 1-1-2.800h-3.100v12.400a2.600 2.600 0 1 1-1.800-2.500V9.700a5.700 5.700 0 1 0 4.900 5.700V9a7.300 7.300 0 0 0 4.300 1.400V7.300a4.300 4.300 0 0 1-3.300-1.500z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.pinterest.com/supportmybiblelens/"
+              target="_blank"
+              rel="noopener"
+              aria-label="MyBibleLens on Pinterest"
+              style="background: #e60023"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#fff"
+                  d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.087-.791-.166-2.005.035-2.868.182-.780 1.172-4.971 1.172-4.971s-.299-.599-.299-1.484c0-1.390.806-2.428 1.809-2.428.853 0 1.265.641 1.265 1.409 0 .858-.546 2.141-.828 3.329-.236.995.499 1.807 1.481 1.807 1.778 0 3.144-1.874 3.144-4.580 0-2.395-1.720-4.068-4.177-4.068-2.845 0-4.515 2.134-4.515 4.340 0 .859.331 1.781.744 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.030-2.407-2.030-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.220-5.190 6.220-1.013 0-1.965-.527-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.290 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"
+                /></svg
+            ></a>
+          </div>
           <nav class="footer-links" aria-label="Legal links">
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms of Service</a>
@@ -2729,25 +2693,14 @@
     </footer>
 
     <!-- ===== Language picker ===== -->
-    <button class="lang-globe" id="lang-globe" type="button" aria-label="Change language" title="Change language">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18" />
-      </svg>
-    </button>
 
     <div class="lang-modal" id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title" hidden>
       <div class="lang-modal__card notranslate" translate="no">
         <button class="lang-modal__close" id="lang-modal-close" type="button" aria-label="Close">×</button>
         <div class="lang-modal__orb" aria-hidden="true"></div>
         <h2 class="lang-modal__title" id="lang-modal-title">Choose your language</h2>
-        <p class="lang-modal__sub" id="lang-modal-sub">You can change this anytime.</p>
+
         <div class="lang-grid" id="lang-grid" role="group" aria-label="Languages"></div>
-        <button class="lang-more-toggle" id="lang-more-toggle" type="button" aria-expanded="false">
-          <span id="lang-more-label">All languages</span> ▾
-        </button>
-        <div class="lang-more" id="lang-more" role="group" aria-label="All languages"></div>
-        <span class="lang-modal__hint" id="lang-modal-hint">Additional languages are auto-translated.</span>
       </div>
     </div>
 
@@ -2755,24 +2708,11 @@
 
     <!-- The app's own Journey plan list (src/lib/journeyPlans.ts), bundled with esbuild. -->
     <script src="assets/live/mbl-journey.js"></script>
+    <!-- The living canvas: the app's own background painter (src/lib/canvasScenes.ts), the 44 languages, the boards. -->
+    <script src="assets/live/mbl-scenes.js"></script>
+    <script src="assets/live/mbl-langs.js"></script>
+    <script src="assets/live/mbl-live.js"></script>
     <script>
-      /* ========== PARTICLES ========== */
-      (function () {
-        var box = document.querySelector(".hero-particles");
-        if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        for (var i = 0; i < 22; i++) {
-          var p = document.createElement("div");
-          var size = 2 + Math.random() * 2;
-          p.className = "particle";
-          p.style.left = Math.random() * 100 + "%";
-          p.style.top = 55 + Math.random() * 45 + "%";
-          p.style.width = p.style.height = size + "px";
-          p.style.animationDuration = 8 + Math.random() * 10 + "s";
-          p.style.animationDelay = Math.random() * 8 + "s";
-          box.appendChild(p);
-        }
-      })();
-
       /* ========== SCROLL HALO + FLOATING NAV + ISLAND ========== */
       (function () {
         var halo = document.getElementById("scroll-halo-fill");
@@ -3055,34 +2995,32 @@
 
         var STORAGE_KEY = "mbl_lang";
 
-        var FEATURED = [
-          { code: "en", flag: "🇺🇸", name: "English" },
-          { code: "es", flag: "🇪🇸", name: "Español" },
-          { code: "pt", flag: "🇧🇷", name: "Português" },
-          { code: "fr", flag: "🇫🇷", name: "Français" },
-          { code: "ko", flag: "🇰🇷", name: "한국어" },
-          { code: "zh-CN", flag: "🇨🇳", name: "中文" },
+        var L = window.MBL_LANGS;
+        var WL = [
+          "ph",
+          "join",
+          "bad",
+          "priv",
+          "done",
+          "spot",
+          "inv",
+          "copy",
+          "copied",
+          "more",
+          "oops",
+          "first",
+          "in",
+          "goal",
+          "hit",
+          "cute",
+          "share",
+          "follow",
+          "half",
+          "near",
+          "big",
+          "won",
+          "party",
         ];
-
-        var MORE = [
-          { code: "de", flag: "🇩🇪", name: "Deutsch" },
-          { code: "it", flag: "🇮🇹", name: "Italiano" },
-          { code: "ja", flag: "🇯🇵", name: "日本語" },
-          { code: "ar", flag: "🇸🇦", name: "العربية" },
-          { code: "hi", flag: "🇮🇳", name: "हिन्दी" },
-          { code: "ru", flag: "🇷🇺", name: "Русский" },
-          { code: "tl", flag: "🇵🇭", name: "Tagalog" },
-          { code: "sw", flag: "🇰🇪", name: "Kiswahili" },
-          { code: "id", flag: "🇮🇩", name: "Indonesia" },
-          { code: "vi", flag: "🇻🇳", name: "Tiếng Việt" },
-          { code: "nl", flag: "🇳🇱", name: "Nederlands" },
-          { code: "pl", flag: "🇵🇱", name: "Polski" },
-          { code: "sk", flag: "🇸🇰", name: "Slovenčina" },
-          { code: "tr", flag: "🇹🇷", name: "Türkçe" },
-          { code: "ht", flag: "🇭🇹", name: "Kreyòl" },
-        ];
-
-        var CURATED = { en: 1, es: 1, pt: 1, fr: 1, ko: 1, "zh-CN": 1 };
 
         /* Keys mirror the data-i18n tags. English is read from the page itself. "Canvas" and "Journey" stay
            in English in every language, as they do in the app. */
@@ -3095,8 +3033,6 @@
             "nav.journey": "Journey",
             "nav.faq": "Preguntas",
             "nav.about": "Acerca de",
-            "hero.tagline": "El primer Scripture Canvas.",
-            "hero.availability": "Disponible ya en iPhone y iPad",
             "stops.title": 'Cinco espacios. <span class="gold">Un santuario.</span>',
             "bible.title": 'La Palabra, <span class="gold">en tu lienzo.</span>',
             "sermon.title": 'Convierte tu estudio <span class="gold">en diapositivas.</span>',
@@ -3116,8 +3052,6 @@
             "nav.journey": "Journey",
             "nav.faq": "Perguntas",
             "nav.about": "Sobre",
-            "hero.tagline": "O primeiro Scripture Canvas.",
-            "hero.availability": "Já disponível no iPhone e iPad",
             "stops.title": 'Cinco espaços. <span class="gold">Um santuário.</span>',
             "bible.title": 'A Palavra, <span class="gold">na sua tela.</span>',
             "sermon.title": 'Transforme seu estudo <span class="gold">em slides.</span>',
@@ -3137,8 +3071,6 @@
             "nav.journey": "Journey",
             "nav.faq": "FAQ",
             "nav.about": "À propos",
-            "hero.tagline": "Le tout premier Scripture Canvas.",
-            "hero.availability": "Disponible sur iPhone et iPad",
             "stops.title": 'Cinq pièces. <span class="gold">Un sanctuaire.</span>',
             "bible.title": 'La Parole, <span class="gold">sur votre toile.</span>',
             "sermon.title": 'Transformez votre étude <span class="gold">en diapositives.</span>',
@@ -3158,8 +3090,6 @@
             "nav.journey": "Journey",
             "nav.faq": "질문",
             "nav.about": "소개",
-            "hero.tagline": "최초의 Scripture Canvas.",
-            "hero.availability": "지금 iPhone과 iPad에서 이용 가능",
             "stops.title": '다섯 개의 공간, <span class="gold">하나의 성소.</span>',
             "bible.title": '말씀을 <span class="gold">캔버스 위에.</span>',
             "sermon.title": '묵상을 <span class="gold">슬라이드로.</span>',
@@ -3179,8 +3109,6 @@
             "nav.journey": "Journey",
             "nav.faq": "常见问题",
             "nav.about": "关于",
-            "hero.tagline": "首个 Scripture Canvas。",
-            "hero.availability": "现已支持 iPhone 和 iPad",
             "stops.title": '五个空间，<span class="gold">一个圣所。</span>',
             "bible.title": '圣言，<span class="gold">就在你的画布上。</span>',
             "sermon.title": '把你的研读<span class="gold">变成幻灯片。</span>',
@@ -3194,34 +3122,14 @@
           },
         };
 
-        var UI = {
-          en: {
-            title: "Choose your language",
-            sub: "You can change this anytime.",
-            more: "All languages",
-            hint: "Additional languages are auto-translated.",
-          },
-          es: {
-            title: "Elige tu idioma",
-            sub: "Puedes cambiarlo cuando quieras.",
-            more: "Todos los idiomas",
-            hint: "Los demás idiomas se traducen automáticamente.",
-          },
-          pt: {
-            title: "Escolha seu idioma",
-            sub: "Você pode mudar isso quando quiser.",
-            more: "Todos os idiomas",
-            hint: "Os outros idiomas são traduzidos automaticamente.",
-          },
-          fr: {
-            title: "Choisissez votre langue",
-            sub: "Vous pourrez la changer à tout moment.",
-            more: "Toutes les langues",
-            hint: "Les autres langues sont traduites automatiquement.",
-          },
-          ko: { title: "언어를 선택하세요", sub: "언제든지 변경할 수 있습니다.", more: "모든 언어", hint: "다른 언어는 자동 번역됩니다." },
-          "zh-CN": { title: "选择您的语言", sub: "您可以随时更改。", more: "所有语言", hint: "其他语言为自动翻译。" },
-        };
+        // The app's 44 languages carry the whole waitlist (assets/live/mbl-langs.js); English is already in the page.
+        Object.keys(L).forEach(function (code) {
+          var t = (DICT[code] = DICT[code] || {});
+          t["hero.tagline"] = L[code].tag;
+          WL.forEach(function (k) {
+            t["wl." + k] = k === "spot" ? L[code][k].replace("{n}", "<b>214</b>") : L[code][k];
+          });
+        });
 
         var els = document.querySelectorAll("[data-i18n]");
         els.forEach(function (el) {
@@ -3241,29 +3149,36 @@
           document.cookie = "googtrans=" + val + ";path=/;domain=" + location.hostname;
         }
 
+        var current = "en";
+        window.MBLT = function (key) {
+          return key === "code" ? current : DICT[current][key];
+        };
+
+        // Only words we have by hand change, and each one says which language it is in.
         function applyHandStrings(lang) {
           var table = DICT[lang];
+          current = lang;
           els.forEach(function (el) {
-            var key = el.getAttribute("data-i18n");
-            el.innerHTML = lang === "en" || !table || !table[key] ? el.getAttribute("data-i18n-en") : table[key];
-            if (lang === "en") {
-              el.classList.remove("notranslate");
-              el.removeAttribute("translate");
-            } else {
-              el.classList.add("notranslate");
+            var hand = lang !== "en" && table[el.getAttribute("data-i18n")];
+            el.innerHTML = hand || el.getAttribute("data-i18n-en");
+            el.classList.toggle("notranslate", !!hand);
+            if (hand) {
               el.setAttribute("translate", "no");
+              el.lang = lang;
+            } else {
+              el.removeAttribute("translate");
+              el.removeAttribute("lang");
             }
           });
-          document.documentElement.lang = lang;
-          updateModalChrome(lang);
-        }
-
-        function updateModalChrome(lang) {
-          var t = UI[lang] || UI.en;
-          document.getElementById("lang-modal-title").textContent = t.title;
-          document.getElementById("lang-modal-sub").textContent = t.sub;
-          document.getElementById("lang-more-label").textContent = t.more;
-          document.getElementById("lang-modal-hint").textContent = t.hint;
+          document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+            el.placeholder = table[el.getAttribute("data-i18n-ph")];
+            el.setAttribute("aria-label", el.placeholder);
+          });
+          document.querySelectorAll(".lang-now").forEach(function (el) {
+            el.textContent = L[lang].name;
+          });
+          document.getElementById("lang-modal-title").textContent = L[lang].lang;
+          markSelected(lang);
         }
 
         function selectLanguage(lang) {
@@ -3295,35 +3210,22 @@
         }
 
         var grid = document.getElementById("lang-grid");
-        FEATURED.forEach(function (i) {
-          grid.appendChild(makeOpt(i));
-        });
-        var moreWrap = document.getElementById("lang-more");
-        MORE.forEach(function (i) {
-          grid.appendChild(makeOpt(i));
-        });
-        var moreToggle = document.getElementById("lang-more-toggle");
-        // Every language sits in the one grid now, so the old "All languages" toggle stays hidden.
-        moreToggle.hidden = true;
-        moreWrap.hidden = true;
-        moreToggle.addEventListener("click", function () {
-          var open = moreWrap.classList.toggle("is-open");
-          moreToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        Object.keys(L).forEach(function (code) {
+          grid.appendChild(makeOpt({ code: code, flag: L[code].flag, name: L[code].name }));
         });
 
         var modal = document.getElementById("lang-modal");
+        var opener = null;
         function openModal() {
           modal.hidden = false;
+          document.getElementById("lang-modal-close").focus();
           requestAnimationFrame(function () {
             modal.classList.add("is-open");
           });
         }
         function closeModal() {
-          // Closing without a pick keeps the page in English and counts as the choice (#22).
-          try {
-            if (!localStorage.getItem(STORAGE_KEY)) localStorage.setItem(STORAGE_KEY, "en");
-          } catch (e) {}
           modal.classList.remove("is-open");
+          if (opener) opener.focus();
           setTimeout(function () {
             modal.hidden = true;
           }, 240);
@@ -3335,7 +3237,12 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && !modal.hidden) closeModal();
         });
-        document.getElementById("lang-globe").addEventListener("click", openModal);
+        document.querySelectorAll("[data-lang-open]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            opener = b;
+            openModal();
+          });
+        });
 
         window.googleTranslateElementInit = function () {
           /* eslint-disable no-undef */
@@ -3360,25 +3267,18 @@
           loadGoogle();
         }
 
-        if (stored) {
-          markSelected(stored);
-          if (CURATED[stored]) applyHandStrings(stored);
-          else updateModalChrome("en");
-        } else {
-          var nav = (navigator.language || "en").toLowerCase();
-          var guess = "en";
-          var all = FEATURED.concat(MORE);
-          for (var i = 0; i < all.length; i++) {
-            var c = all[i].code.toLowerCase();
-            if (nav === c || nav.split("-")[0] === c.split("-")[0]) {
-              guess = all[i].code;
-              break;
-            }
-          }
-          updateModalChrome(CURATED[guess] ? guess : "en");
-          markSelected(guess);
-          openModal();
+        // No pop-up: the page opens in the language the visitor's phone or computer already uses.
+        function match(tag) {
+          var base = String(tag).toLowerCase().split(/[-_]/)[0];
+          base = { zh: "zh-CN", nb: "no", nn: "no", fil: "tl", in: "id" }[base] || base;
+          return L[base] ? base : null;
         }
+        var asked = new URLSearchParams(location.search).get("lang");
+        var lang = (asked && match(asked)) || (stored && match(stored));
+        (navigator.languages || [navigator.language]).forEach(function (tag) {
+          lang = lang || match(tag);
+        });
+        applyHandStrings(lang || "en");
       })();
     </script>
   </body>
