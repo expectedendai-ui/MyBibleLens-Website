@@ -210,14 +210,17 @@
       { scene: "Golden dawn", air: "butterflies", thread: "#a3483f", cards: ["1 John 4:19", "John 15:12", "Proverbs 17:17", "1 Corinthians 16:14"], more: ["Colossians 3:14", "Psalms 34:8"], stk: ["3d/92-love", "3d/03-lamb"] }
     ];
     var bg = backdrop(stage), wind = air(stage), sv = svg(stage), layer = el("div"), curs = Object.keys(WHO).map(function (n) { return cursor(stage, n); });
-    sv.before(el("div", "wl-fade"));
     sv.after(layer);
     var parts = [], turn = 0, run = 0, playing = !calm, visible = true;
     function small() { return hero.clientWidth <= 820; }
-    /* A thread from a card to the edge of the sign-up box, tied again whenever the box grows. */
+    /* A thread from a card to the sign-up box, tied again whenever the box grows. */
     function tie(p, x, y) {
       var W = hero.clientWidth, H = hero.clientHeight, hb = hub.getBoundingClientRect(), hr = hero.getBoundingClientRect(), l = hb.left - hr.left, t = hb.top - hr.top;
-      if (small()) curve(p, x, y, W / 2 + (x - W / 2) * 0.3, y < H / 2 ? t + 10 : t + hb.height - 10); else curve(p, x, y, x < W / 2 ? l + 34 : l + hb.width - 34, y > H * 0.6 ? t + hb.height - 16 : t + hb.height / 2 + (y - H / 2) * 0.35);
+      if (small()) curve(p, x, y, W / 2 + (x - W / 2) * 0.3, y < H / 2 ? t + 10 : t + hb.height - 10); else {
+        /* On a wide screen every thread ends on the side of the email box, or of the thank-you card that replaces it. */
+        var b = [".wl-done", ".wl-row"].map(function (q) { return $(q, hub); }).filter(function (e) { return e && e.offsetHeight; })[0], r = b ? b.getBoundingClientRect() : hb;
+        curve(p, x, y, x < W / 2 ? r.left - hr.left + 3 : r.right - hr.left - 3, r.top - hr.top + r.height * (y < H * 0.4 ? 0.3 : y > H * 0.6 ? 0.7 : 0.5));
+      }
     }
     new ResizeObserver(function () { parts.forEach(function (p) { if (p.path) tie(p.path, p.x, p.y); }); }).observe(hub);
     function build(show) {
@@ -235,10 +238,11 @@
     }
     function all() { parts.forEach(function (p) { p.card.classList.add("on"); if (p.path) p.path.classList.add("on"); }); }
     function wait(ms, id) { return new Promise(function (ok, no) { var left = ms, at = performance.now(); (function tick() { if (id !== run) return no(); var n = performance.now(); if (playing && visible && !document.hidden) left -= n - at; at = n; if (left <= 0) ok(); else setTimeout(tick, 60); })(); }); }
+    function dress(s) { bg.set(s.scene); wind.set(s.air); hero.classList.toggle("day", s.scene !== "Night sky"); build(s); }
     async function play() {
       var id = ++run;
       try { for (;;) {
-        var s = SHOW[turn % SHOW.length]; bg.set(s.scene); wind.set(s.air); build(s); await wait(250, id);
+        var s = SHOW[turn % SHOW.length]; dress(s); await wait(250, id);
         for (var i = 0; i < parts.length; i++) {
           var p = parts[i];
           if (!p.stk) { var c = curs[i % 3]; c.style.transform = "translate(" + (p.x + 30) + "px," + (p.y + 26) + "px)"; await wait(i ? 420 : 150, id); }
@@ -247,7 +251,7 @@
         await wait(5200, id); parts.forEach(function (p) { p.card.classList.remove("on"); if (p.path) p.path.classList.remove("on"); }); await wait(550, id); turn++;
       } } catch (e) { if (e) throw e; }
     }
-    function still() { run++; var s = SHOW[turn % SHOW.length]; bg.set(s.scene); wind.set(s.air); build(s); all(); }
+    function still() { run++; var s = SHOW[turn % SHOW.length]; dress(s); all(); }
     function icon() { pause.innerHTML = playing ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'; pause.setAttribute("aria-label", playing ? "Pause the moving board" : "Play the moving board"); }
     function sync() { wind.run(playing && visible); }
     pause.addEventListener("click", function () { playing = !playing; if (calm && playing) { calm = false; play(); } icon(); sync(); });
