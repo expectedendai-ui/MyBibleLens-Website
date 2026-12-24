@@ -7,6 +7,16 @@ const { waitForPageReady, settleLazyFlows, attachConsoleErrorWatch } = require("
 const PRIVATE_SITE = ["expectedend", "co"].join(".");
 
 test.describe("MyBibleLens marketing site — smoke", () => {
+  // Tests never knock on the real waitlist.
+  test.beforeEach(({ page }) =>
+    page.route("https://join.mybiblelens.us/", (route) =>
+      route.fulfill({
+        json: { ok: true, total: 0 },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      })
+    )
+  );
+
   test("loads with no console errors", async ({ page }) => {
     const getErrors = attachConsoleErrorWatch(page);
     await page.goto("/");
@@ -15,18 +25,162 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     expect(errors, `Console errors detected:\n${errors.join("\n")}`).toHaveLength(0);
   });
 
-  test("closing the language box without a pick keeps English and does not ask again", async ({
+  test("the page opens in the visitor's language with no pop-up", async ({ browser, baseURL }) => {
+    for (const [locale, name, join] of [
+      ["es-MX", "Español", "Unirme a la lista de espera"],
+      ["zh-TW", "简体中文", "加入候补名单"],
+      ["ar-EG", "English", "Join the waitlist"],
+    ]) {
+      const context = await browser.newContext({ locale, baseURL });
+      const page = await context.newPage();
+      await page.goto("/");
+      await expect(page.locator("#hero .lang-now")).toHaveText(name);
+      await expect(page.locator("#hero form button")).toHaveText(join);
+      await expect(page.locator("#lang-modal")).toBeHidden();
+      await context.close();
+    }
+  });
+
+  test("all 44 languages carry every waitlist line", async ({ page }) => {
+    await page.goto("/");
+    const langs = await page.evaluate(() => window.MBL_LANGS);
+    expect(Object.keys(langs)).toHaveLength(44);
+    for (const [code, t] of Object.entries(langs)) {
+      expect(Object.keys(t), code).toEqual(Object.keys(langs.en));
+      expect(Object.values(t).every(Boolean), code).toBe(true);
+      expect(t.tag, code).toContain("Scripture Canvas");
+      expect(t.spot, code).toContain("{n}");
+    }
+  });
+
+  test("the waitlist turns away a broken email before asking anybody", async ({ page }) => {
+    await page.goto("/");
+    const form = page.locator("#hero .wl-form");
+    await form.locator("input").fill("nope");
+    await form.locator("form button").click();
+    await expect(form.locator(".wl-bad")).toHaveText("Please check your email address.");
+    await expect(form.locator(".wl-done")).toBeHidden();
+  });
+
+  test("the live total climbs through 5,000 and 10,000 to the big goal of 50,000", async ({
     page,
   }) => {
+    let total = 3;
+    await page.route("https://join.mybiblelens.us/", (route) =>
+      route.fulfill({ json: { ok: true, total }, headers: { "Access-Control-Allow-Origin": "*" } })
+    );
     await page.goto("/");
-    await expect(page.locator("#lang-modal")).toBeVisible();
-    await page.locator("#lang-modal-close").click();
-    await expect(page.locator("#lang-modal")).toBeHidden();
-    expect(await page.evaluate(() => localStorage.getItem("mbl_lang"))).toBe("en");
+    const goal = page.locator("#hero .wl-goal");
+    await expect(goal.locator(".wl-in")).toHaveText("Be one of the first 5,000!");
+    await expect(goal.locator(".wl-big")).toHaveText("Together, let's reach 50,000!");
+    await expect(page.locator("#hero .wl-form")).not.toContainText("13 or older");
 
+    for (const [now, cheer, next] of [
+      [2499, "", "5,000"],
+      [2500, "We're over halfway there!", "5,000"],
+      [4250, "Almost there!", "5,000"],
+      [5000, "We reached 5,000! New goal: 10,000", "10,000"],
+      [6000, "We're over halfway there!", "10,000"],
+      [8500, "Almost there!", "10,000"],
+      [10000, "We reached 10,000! New goal: 50,000", "50,000"],
+      [25000, "We're over halfway there!", "50,000"],
+      [50000, "We reached 50,000!", "50,000"],
+    ]) {
+      total = now;
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await expect(goal.locator(".wl-in")).toHaveText(
+        `${now.toLocaleString("en-US")} already on the list`
+      );
+      await expect(goal.locator(".wl-to")).toHaveText(`Goal: ${next}`);
+      await expect(goal.locator(".wl-hit")).toHaveText(cheer);
+      await expect(goal.locator(".wl-big")).toHaveText(
+        next === "50,000" ? "" : "Together, let's reach 50,000!"
+      );
+    }
+    // The celebration opens by itself, once, and closes onto the page.
+    const party = page.locator("dialog.pt");
+    await expect(party.locator("h2")).toHaveText("We reached 50,000!");
+    await expect(party).toContainText("Look what we did together!");
+    await party.locator(".pt-go").click();
+    await expect(party).toHaveCount(0);
+    await expect(page.locator("#platforms .wl-in")).toHaveText("50,000 already on the list");
     await page.reload();
-    await page.waitForTimeout(400);
-    await expect(page.locator("#lang-modal")).toBeHidden();
+    await expect(goal.locator(".wl-in")).toHaveText("50,000 already on the list");
+    await expect(party).toHaveCount(0);
+  });
+
+  test("a real sign-up sends the email, language and invite, then shows the spot and link", async ({
+    page,
+  }) => {
+    const sent = [];
+    let answer = { ok: true, spot: 1234, code: "0123456789" };
+    await page.route("https://challenges.cloudflare.com/**", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: "window.turnstile={render:(b,o)=>{setTimeout(()=>o.callback('person'),0);return 1},remove(){}}",
+      })
+    );
+    await page.route("https://join.mybiblelens.us/", async (route) => {
+      if (!answer) return route.abort();
+      if (route.request().method() === "POST") sent.push(route.request().postDataJSON());
+      await route.fulfill({
+        json: answer,
+        headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" },
+      });
+    });
+    await page.addInitScript(() => (navigator.share = async (it) => (window.shared = it)));
+    const open = async () => {
+      await page.goto("/?lang=es&invite=abcdef0123");
+      await page.locator("#hero input").fill("ruth@example.com");
+      await page.locator("#hero form button").click();
+    };
+    const form = page.locator("#hero .wl-form");
+
+    await open();
+    await expect(form.locator(".wl-spot b")).toHaveText("1,234");
+    await expect(form.locator(".wl-cute")).toContainText("Compártelo con los tuyos");
+    await expect(form.locator(".wl-follow")).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/mybiblelens/"
+    );
+    await form.locator(".wl-share").click();
+    expect(await page.evaluate(() => window.shared.url)).toBe(
+      "https://mybiblelens.us/?invite=0123456789"
+    );
+    await expect(page.locator("#platforms .wl-done")).toBeVisible();
+    expect(sent).toEqual([
+      { email: "ruth@example.com", language: "es", invite: "abcdef0123", token: "person" },
+    ]);
+
+    await page.evaluate(() => localStorage.clear()); // a new visitor
+    answer = { ok: true }; // already on the list: no spot to look up, and only the plain link to share
+    await open();
+    await expect(form.locator(".wl-done h2")).toBeVisible();
+    await expect(form.locator(".wl-spot")).toBeHidden();
+    await expect(form.locator(".wl-inv")).toBeHidden();
+    await form.locator(".wl-share").click();
+    expect(await page.evaluate(() => window.shared.url)).toBe("https://mybiblelens.us/");
+
+    await page.evaluate(() => localStorage.clear());
+    answer = null;
+    await open();
+    await expect(form.locator(".wl-bad")).toHaveText("No se pudo completar. Inténtalo de nuevo.");
+    await expect(form.locator("input")).toHaveValue("ruth@example.com");
+  });
+
+  test("the playable board takes a note as plain words and its quiz answers", async ({ page }) => {
+    await page.goto("/");
+    const play = page.locator("#play");
+    await play.scrollIntoViewIfNeeded();
+    await play.locator('[data-tool="note"]').click();
+    await play.locator("form input").fill("<b>Selah</b>");
+    await play.locator("form button").click();
+    await expect(play.locator(".lv-note").last()).toHaveText("<b>Selah</b>");
+    await play.locator('[data-tool="quiz"]').click();
+    await play.locator('[data-pick="want"]').click();
+    await expect(play.locator("[role=status]")).toHaveText("Not that one. Try again.");
+    await play.locator('[data-pick="shepherd"]').click();
+    await expect(play.locator("[role=status]")).toHaveText("That is the word!");
   });
 
   test("legal copy keeps the fixed promises and drops retired features", async ({ page }) => {
@@ -70,7 +224,6 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     expect(schema.sameAs).toEqual(
       expect.arrayContaining([
         "https://www.wikidata.org/wiki/Q141251174",
-        "https://apps.apple.com/us/app/mybiblelens/id6764069602",
         "https://www.instagram.com/mybiblelens/",
       ])
     );
@@ -240,9 +393,7 @@ test.describe("MyBibleLens marketing site — smoke", () => {
 
     await expect(page.locator(".repo-beta-pill, .repo-rebuild-pill")).toHaveCount(0);
     // November 26, 2026: Android is in a Google Play closed test, so the page leaves it out until it is public.
-    await expect(page.locator(".repo-coming-soon")).toHaveText("Available now on iPhone & iPad");
-    await expect(page.locator("#platforms")).toContainText("Available now on iPhone & iPad");
-    await expect(page.locator("#platforms")).toContainText("One sanctuary. iPhone and iPad.");
+    await expect(page.locator("#platforms")).toContainText("For iPhone and iPad, in 44 languages.");
     await expect(page.locator("#platforms")).not.toContainText(/Android|coming soon/i);
     await expect(page.locator("#platforms")).not.toContainText(/Now on Mac|Apple TV/);
   });
@@ -415,12 +566,11 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     expect(width).toBeLessThanOrEqual(375);
   });
 
-  test("the App Store badge is present and there is no Google Play badge yet", async ({ page }) => {
+  test("the home page asks people to join the waitlist, never to download", async ({ page }) => {
     await page.goto("/");
     await waitForPageReady(page);
-    await expect(page.getByRole("link", { name: /App Store/i }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: /Google Play/i })).toHaveCount(0);
-    await expect(page.locator("[data-coming-soon], #coming-soon-toast")).toHaveCount(0);
+    expect(await page.content()).not.toMatch(/App Store|apps\.apple\.com|Google Play|download/i);
+    await expect(page.locator("#hero form")).toBeVisible();
   });
 
   test("retired features stay off the homepage and About page", async ({ page }) => {
@@ -610,7 +760,11 @@ test.describe("MyBibleLens marketing site — the app as it is today", () => {
     const outside = [];
     page.on("request", (request) => {
       const url = new URL(request.url());
-      if (url.protocol.startsWith("http") && url.hostname !== "localhost")
+      // The waitlist's live total comes from our own join.mybiblelens.us.
+      if (
+        url.protocol.startsWith("http") &&
+        !["localhost", "join.mybiblelens.us"].includes(url.hostname)
+      )
         outside.push(request.url());
     });
     await page.addInitScript(() => localStorage.setItem("mbl_lang", "en"));
@@ -654,7 +808,7 @@ test.describe("MyBibleLens marketing site — the app as it is today", () => {
     await expect(page.locator("#bible")).toContainText("18 more Bibles.");
     await expect(page.locator("#sermon")).toContainText("Turn your study into slides.");
     await expect(page.locator("#sermon")).toContainText("Write it");
-    await expect(page.locator("#canvas")).toContainText("Walk the Path.");
+    await expect(page.locator("#canvas")).toContainText("Paths");
     await expect(page.locator(".floating-nav__links")).toContainText("Sermon");
   });
 
