@@ -1773,6 +1773,7 @@
     <meta name="google-site-verification" content="1UZX6BWd9tRuMzYaLRNobLBcQ1MhGMlOSJjnUV3J1xU" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/live/mbl-live.css" />
+    <link rel="stylesheet" href="assets/live/mbl-wall.css" />
   </head>
   <body>
     <!-- Scroll-progress halo: a thin gold meter at the very top of the page -->
@@ -1904,89 +1905,24 @@
             @mybiblelens
           </a>
         </div>
-        <a class="wl-more" href="#canvas" data-i18n="wl.more">See what's inside</a>
+        <a class="wl-more" href="#wall" data-i18n="wl.more">See what's inside</a>
       </section>
 
-      <!-- ===== FIVE ROOMS (the island bar) ===== -->
-      <section class="stops section-padding" id="stops" aria-labelledby="stops-title">
-        <div class="container center">
-          <p class="eyebrow">The island bar</p>
-          <h2 class="section-title" id="stops-title" data-i18n="stops.title">Five rooms. <span class="gold">One sanctuary.</span></h2>
-          <p class="lead">Everything in MyBibleLens sits on one floating bar at the bottom of your screen. Tap a stop to see that room.</p>
-
-          <nav class="island" aria-label="The app's island bar">
-            <a class="island__tab" href="#together" data-stop="together">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3.5 11 12 4l8.5 7" />
-                <path d="M5.5 9.5V20h13V9.5" />
-                <path d="M10 20v-5.5h4V20" />
-              </svg>
-              Home
-            </a>
-            <a class="island__tab" href="#canvas" data-stop="canvas" aria-current="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8" />
-                <path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8" />
-                <path d="M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16" />
-                <path d="M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" />
-                <path d="M9 15l1-3.2 5.6-5.6a1.5 1.5 0 0 1 2.1 2.1L12.1 13.9z" />
-              </svg>
-              Canvas
-            </a>
-            <a class="island__tab" href="#sermon" data-stop="sermon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3.5" y="4" width="17" height="11.5" rx="1.6" />
-                <path d="M12 7v5.5M9.8 8.9h4.4" />
-                <path d="M12 15.5V19M8.5 20h7" />
-              </svg>
-              Sermon
-            </a>
-            <a class="island__tab" href="#journey" data-stop="journey">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="5" cy="20" r="1.3" fill="currentColor" />
-                <path d="M7 20h6.5a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6H12" />
-                <path d="M12 8V3l4 1.6L12 6.2" />
-              </svg>
-              Journey
-            </a>
-            <a class="island__tab" href="#apostle" data-stop="apostle">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <ellipse cx="12" cy="3.6" rx="3.6" ry="1.2" />
-                <circle cx="12" cy="9.4" r="3.2" />
-                <path d="M5.5 20.5a6.5 6.5 0 0 1 13 0" />
-              </svg>
-              Apostle
-            </a>
-          </nav>
-          <p class="island-caption">Drawn with the app's own icons. The gold pill marks where you are.</p>
-
-          <div class="rooms">
-            <a class="room reveal" href="#together">
-              <span class="room__tag">Home</span>
-              <h3>Together</h3>
-              <p>Invitations, friend requests, your fellowship and your groups, all in one place.</p>
-            </a>
-            <a class="room reveal" href="#canvas">
-              <span class="room__tag">Scripture Canvas</span>
-              <h3>Just you</h3>
-              <p>Your own canvases, with the one you opened last waiting at the top.</p>
-            </a>
-            <a class="room reveal" href="#sermon">
-              <span class="room__tag">Sermon Deck</span>
-              <h3>Teach it</h3>
-              <p>Slides for a sermon, a lesson or a small group, with your notes and a timer when you present.</p>
-            </a>
-            <a class="room reveal" href="#journey">
-              <span class="room__tag">Journey</span>
-              <h3>Read calmly</h3>
-              <p>A gentle reading plan, with reminders on the days you choose.</p>
-            </a>
-            <a class="room reveal" href="#apostle" id="apostle">
-              <span class="room__tag">Apostle Profile</span>
-              <h3>Your card</h3>
-              <p>Your name, your avatar, the Kingdom ID friends use to find you, and your settings.</p>
-            </a>
+      <!-- ===== THE WALL OF BOARDS: twenty-four boards to touch (assets/live/mbl-wall.js) ===== -->
+      <section class="wall" id="wall" aria-labelledby="wall-title">
+        <div class="wall-top">
+          <h2 class="wall-how" id="wall-title">Every board is a real tool.</h2>
+          <button class="wall-pause" type="button">Pause</button>
+        </div>
+        <div class="wall-view"></div>
+        <div class="wall-panel">
+          <button class="wall-go" type="button" data-go="-1" aria-label="Board before"></button>
+          <div class="wall-say">
+            <h3></h3>
+            <p></p>
+            <button class="wall-try" type="button">Try it</button>
           </div>
+          <button class="wall-go" type="button" data-go="1" aria-label="Next board"></button>
         </div>
       </section>
 
@@ -2072,6 +2008,89 @@
               Free includes the Lasso, the LED pen, shapes, symbols and 3D stickers. Plus adds six more sticker styles, Theme Match, every
               landscape and the Sacred Layouts.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FIVE ROOMS (the island bar) ===== -->
+      <section class="stops section-padding" id="stops" aria-labelledby="stops-title">
+        <div class="container center">
+          <p class="eyebrow">The island bar</p>
+          <h2 class="section-title" id="stops-title" data-i18n="stops.title">Five rooms. <span class="gold">One sanctuary.</span></h2>
+          <p class="lead">Everything in MyBibleLens sits on one floating bar at the bottom of your screen. Tap a stop to see that room.</p>
+
+          <nav class="island" aria-label="The app's island bar">
+            <a class="island__tab" href="#together" data-stop="together">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 11 12 4l8.5 7" />
+                <path d="M5.5 9.5V20h13V9.5" />
+                <path d="M10 20v-5.5h4V20" />
+              </svg>
+              Home
+            </a>
+            <a class="island__tab" href="#canvas" data-stop="canvas" aria-current="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8" />
+                <path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8" />
+                <path d="M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16" />
+                <path d="M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" />
+                <path d="M9 15l1-3.2 5.6-5.6a1.5 1.5 0 0 1 2.1 2.1L12.1 13.9z" />
+              </svg>
+              Canvas
+            </a>
+            <a class="island__tab" href="#sermon" data-stop="sermon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="4" width="17" height="11.5" rx="1.6" />
+                <path d="M12 7v5.5M9.8 8.9h4.4" />
+                <path d="M12 15.5V19M8.5 20h7" />
+              </svg>
+              Sermon
+            </a>
+            <a class="island__tab" href="#journey" data-stop="journey">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="5" cy="20" r="1.3" fill="currentColor" />
+                <path d="M7 20h6.5a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6H12" />
+                <path d="M12 8V3l4 1.6L12 6.2" />
+              </svg>
+              Journey
+            </a>
+            <a class="island__tab" href="#apostle" data-stop="apostle">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="3.6" rx="3.6" ry="1.2" />
+                <circle cx="12" cy="9.4" r="3.2" />
+                <path d="M5.5 20.5a6.5 6.5 0 0 1 13 0" />
+              </svg>
+              Apostle
+            </a>
+          </nav>
+          <p class="island-caption">Drawn with the app's own icons. The gold pill marks where you are.</p>
+
+          <div class="rooms">
+            <a class="room reveal" href="#together">
+              <span class="room__tag">Home</span>
+              <h3>Together</h3>
+              <p>Invitations, friend requests, your fellowship and your groups, all in one place.</p>
+            </a>
+            <a class="room reveal" href="#canvas">
+              <span class="room__tag">Scripture Canvas</span>
+              <h3>Just you</h3>
+              <p>Your own canvases, with the one you opened last waiting at the top.</p>
+            </a>
+            <a class="room reveal" href="#sermon">
+              <span class="room__tag">Sermon Deck</span>
+              <h3>Teach it</h3>
+              <p>Slides for a sermon, a lesson or a small group, with your notes and a timer when you present.</p>
+            </a>
+            <a class="room reveal" href="#journey">
+              <span class="room__tag">Journey</span>
+              <h3>Read calmly</h3>
+              <p>A gentle reading plan, with reminders on the days you choose.</p>
+            </a>
+            <a class="room reveal" href="#apostle" id="apostle">
+              <span class="room__tag">Apostle Profile</span>
+              <h3>Your card</h3>
+              <p>Your name, your avatar, the Kingdom ID friends use to find you, and your settings.</p>
+            </a>
           </div>
         </div>
       </section>
@@ -2712,6 +2731,7 @@
     <script src="assets/live/mbl-scenes.js"></script>
     <script src="assets/live/mbl-langs.js"></script>
     <script src="assets/live/mbl-live.js"></script>
+    <script defer src="assets/live/mbl-wall.js"></script>
     <script>
       /* ========== SCROLL HALO + FLOATING NAV + ISLAND ========== */
       (function () {

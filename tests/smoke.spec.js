@@ -176,6 +176,8 @@ test.describe("MyBibleLens marketing site — smoke", () => {
 
   test("the playable board takes a note as plain words and its quiz answers", async ({ page }) => {
     await page.goto("/");
+    // A click during the page's smooth scroll can land beside the button.
+    await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
     const play = page.locator("#play");
     await play.scrollIntoViewIfNeeded();
     await play.locator('[data-tool="note"]').click();
@@ -953,5 +955,43 @@ test.describe("Scripture Canvas — live showcase", () => {
     await frame.scrollIntoViewIfNeeded();
     await expect(page.frameLocator("#canvas-flow iframe").locator("#threads")).toBeAttached();
     expect(errors, `Console errors detected:\n${errors.join("\n")}`).toHaveLength(0);
+  });
+});
+
+test.describe("The wall of boards", () => {
+  test("a board comes forward and its tool works", async ({ page }) => {
+    await page.goto("/");
+    await waitForPageReady(page);
+    await expect(page.locator("#wall ~ #canvas ~ #stops")).toHaveCount(1);
+    await page.locator("#wall").evaluate((e) => window.scrollTo(0, e.offsetTop - 70));
+    await expect(page.locator("#wall .wb[role=group]")).toHaveCount(24);
+    const quiz = page.locator('#wall .wb[aria-label^="Quiz card."]');
+    const phone = await page.locator("#wall").evaluate((e) => e.classList.contains("is-phone"));
+    if (phone) {
+      for (const name of ["Connect", "Stickers", "Quiz card"]) {
+        await page.locator('.wall-go[data-go="1"]').click();
+        await expect(page.locator(".wall-say h3")).toHaveText(name);
+      }
+      await page.locator(".wall-try").click();
+    } else await quiz.focus();
+    await expect(quiz).toHaveClass(/live/);
+    await quiz.getByRole("button", { name: "door" }).click();
+    await expect(quiz.locator("u")).toHaveText("");
+    await quiz.getByRole("button", { name: "path" }).click();
+    await expect(quiz.locator("u")).toHaveText("path");
+    await expect(page.locator("#wall")).toContainText("That is the word!");
+    await page.keyboard.press("Escape");
+    await expect(quiz).not.toHaveClass(/live/);
+  });
+
+  test("reduced motion: nothing moves until you pick a board", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.locator("#wall").scrollIntoViewIfNeeded();
+    const board = page.locator('#wall .wb[aria-label^="Neon."]');
+    await expect(board).toBeVisible();
+    const before = await board.boundingBox();
+    await page.waitForTimeout(700);
+    expect((await board.boundingBox())?.x).toBe(before?.x);
   });
 });
