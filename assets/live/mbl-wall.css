@@ -1,0 +1,96 @@
+/* The wall of boards (mbl-wall.js): twenty-four boards to touch. */
+.wall { position: relative; overflow: hidden; padding: 18px 0 clamp(2.2rem, 5vw, 3.4rem); background: #1a0d06; color: #f5ecdd; }
+.wall-top { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 60px; padding: 0 16px 14px; }
+.wall-how { font: 400 clamp(1.02rem, 0.9rem + 0.6vw, 1.35rem)/1.3 var(--font-display); color: #f0d060; text-align: center; }
+.wall-pause { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(240, 200, 80, 0.45); color: #f5ecdd; font-size: 0.88rem; font-weight: 600; }
+.wall-pause[hidden] { display: none; }
+.wall-view { position: relative; min-height: 460px; }
+
+/* One board. --k fits the drawing to the board, --f is how far it comes forward. */
+.wb { position: absolute; left: 0; top: 0; z-index: 1; outline: none; }
+.wb-world { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 16px; transform: scale(var(--k)); transform-origin: 0 0; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); user-select: none; -webkit-user-select: none; cursor: pointer; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), translate 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s ease, filter 0.8s ease; }
+.wb-back { position: absolute; inset: 0; }
+.wb-zoom { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 1.2s cubic-bezier(0.5, 0, 0.2, 1); }
+.wb-ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wb-arc { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+.wb-arc svg { fill: none; stroke: #ffe07a; stroke-width: 7; stroke-linecap: round; overflow: visible; }
+.wb-arc .glow { stroke: rgba(255, 214, 90, 0.28); stroke-width: 17; }
+.wall:not(.is-phone) .wb, .wall:not(.is-phone) .wb-arc { will-change: transform; }
+.wb.live { z-index: 5; }
+.wall:not(.is-phone) .wb.live .wb-world { transform: scale(calc(var(--k) * var(--f))); translate: calc((1 - var(--f)) * 50% * var(--k)) calc((1 - var(--f)) * 50% * var(--k) + var(--ty, 0px)); }
+.wb.live .wb-world { box-shadow: 0 0 0 2px #f0c850, 0 16px 40px rgba(0, 0, 0, 0.45); cursor: default; }
+.has-live .wb:not(.live) .wb-world { filter: brightness(0.82); }
+.wb:focus-visible .wb-world { box-shadow: 0 0 0 4px #fff, 0 0 0 8px #d4921f; }
+.wb .lv-card { font-size: 14px; }
+.wb .lv-note { min-width: 74px; font-size: 1.05rem; }
+.wb .lv-item img { width: 100%; pointer-events: none; }
+.wb .wb-ref { width: auto; padding: 0.95em 1.15em; white-space: nowrap; }
+.wb .wb-ref b { margin: 0; font-size: 0.86em; }
+.wb-pick { box-shadow: 0 0 0 3px #f0c850, 0 0 22px rgba(240, 200, 80, 0.9); }
+.lv-stk.wb-pick { box-shadow: none; filter: drop-shadow(0 0 2px #f0c850) drop-shadow(0 0 9px #f0c850); }
+.wb .wb-big { min-width: 104px; padding: 1.3em 1em; font-size: 1.35rem; }
+.wb-land img { display: block; width: 100%; max-height: 210px; object-fit: contain; }
+.wb-photo { padding: 6px; background: #fffaf0; border-radius: 6px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35); }
+.wb-photo img { display: block; border-radius: 3px; }
+.wb-pin { display: grid; place-items: center; width: 30px; height: 30px; margin-top: -30px; border: 2px solid #fff; border-radius: 50% 50% 50% 4px; box-shadow: 0 4px 9px rgba(0, 0, 0, 0.35); }
+.wb-pin.on { rotate: -45deg; }
+.wb-pin i { rotate: 45deg; color: #fff; font: 700 14px var(--font-body); }
+.wb-shape { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.wb-tag { padding: 4px 11px; border-radius: 999px; background: #fffaf0; color: #6b3f1d; font: 700 13px/1.3 var(--font-body); white-space: nowrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+.wb-quiz p { font-size: 1.2em; }
+.wb-quiz u { display: inline-block; min-width: 3.2em; border-bottom: 2px solid #b6751d; text-align: center; text-decoration: none; }
+.wb-quiz u.ok { padding: 0 0.35em; border-radius: 6px; background: #f3d98c; }
+.wb-glide { transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1), top 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s ease; }
+.wb-num { position: absolute; left: -11px; top: -11px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(180deg, #f0c850, #d4921f); color: #2a170a; font: 400 14px var(--font-display); }
+.wb-shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 112px at var(--sx, 50%) var(--sy, 45%), transparent 62%, rgba(12, 6, 2, 0.84) 100%); }
+.wb-name { position: absolute; left: 10px; top: 10px; z-index: 5; padding: 4px 12px; border-radius: 999px; background: rgba(26, 13, 6, 0.88); color: #f7dc8a; font: 400 13px/1.4 var(--font-display); pointer-events: none; }
+.wb-hint { position: absolute; right: 10px; top: 10px; z-index: 5; max-width: calc(100% - 130px); padding: 4px 12px; border-radius: 13px; background: #fffaf0; color: #3d2b1f; font: 700 12px/1.4 var(--font-body); pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
+.wb.live .wb-hint { opacity: 1; }
+.wb-bar { position: absolute; left: 50%; bottom: 9px; z-index: 5; translate: -50% 0; display: flex; align-items: center; justify-content: center; gap: 6px; width: max-content; max-width: calc(100% - 12px); padding: 5px 7px; border-radius: 16px; background: rgba(36, 20, 10, 0.92); }
+.wb-bar button { min-width: 34px; min-height: 32px; padding: 0 10px; border-radius: 11px; color: #f5ecdd; max-width: 100px; font: 600 11.5px/1.15 var(--font-body); }
+@media (hover: hover) { .wb-bar button:not(.yes):hover { background: rgba(240, 200, 80, 0.2); } }
+.wb-bar .wb-dot { min-width: 26px; width: 26px; min-height: 26px; padding: 0; border-radius: 50%; border: 2px solid #fff4dc; }
+.wb-bar .wb-img { padding: 0; }
+.wb-bar .wb-img img { width: 32px; height: 32px; object-fit: contain; }
+.wb-bar .wb-shape { width: 24px; margin: auto; stroke-width: 7; }
+.wb-bar .yes { background: linear-gradient(180deg, #f0c850, #d4921f); color: #2a170a; }
+.wb-bar .no { opacity: 0.4; }
+.wb .lv-cur.tap::after { content: ""; position: absolute; left: -15px; top: -15px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #f0c850; }
+.wb.live .wb-grab { cursor: grab; touch-action: none; }
+.wb.live .wb-tap { cursor: pointer; }
+.wb.live .wb-hold { cursor: crosshair; touch-action: none; }
+
+/* The words and buttons under the wall. */
+.wall:not(.is-phone) .wall-view { overflow: hidden; overflow: clip; }
+.wall:not(.is-phone) .wall-panel { display: contents; }
+.wall:not(.is-phone) .wall-say { display: none; }
+.wall:not(.is-phone) .wall-go { position: absolute; z-index: 6; top: 46%; background: rgba(26, 13, 6, 0.9); }
+.wall:not(.is-phone) .wall-go[data-go="-1"] { left: 14px; }
+.wall:not(.is-phone) .wall-go[data-go="1"] { right: 14px; }
+.wall-go { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(240, 200, 80, 0.5); color: #f0d060; }
+.wall-go svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A phone: one board at a time. It shows itself, then "Try it" hands it over. */
+.is-phone .wall-top { justify-content: space-between; }
+.is-phone .wall-view { display: flex; gap: 14px; min-height: 0; padding: 6px max(8vw, calc((100vw - 420px) / 2)) 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.is-phone .wall-view::-webkit-scrollbar { display: none; }
+.is-phone .wb { position: relative; flex: none; scroll-snap-align: center; scroll-snap-stop: always; }
+.is-phone .wb:not(.mid) .wb-world { filter: brightness(0.6); }
+.is-phone .wb-bar { gap: 5px; padding: 6px; }
+.is-phone .wb-bar button { min-height: 44px; min-width: 44px; padding: 0 4px; }
+.is-phone .wb-many { gap: 2px; }
+.is-phone .wb-many button { flex: none; width: min-content; font-size: 11px; }
+.is-phone .wb-bar .wb-dot { min-width: 40px; width: 40px; min-height: 40px; }
+.is-phone .wb-bar .wb-img img { width: 42px; height: 42px; }
+.is-phone .wb-hint { display: none; }
+.is-phone .wb .wb-ref { font-size: 11.5px; }
+.wb-out { position: absolute; right: 8px; top: 6px; z-index: 6; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fffaf0; color: #3d2b1f; font: 700 14px var(--font-body); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.wb:not(.live) .wb-out { display: none; }
+.is-phone .wall-panel { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 158px; padding: 6px 16px 0; }
+.wall-say { flex: 1; text-align: center; }
+.wall-say h3 { font-size: 1.4rem; color: #f0d060; }
+.wall-say p { min-height: 2.8em; margin: 0.1rem auto 0.6rem; max-width: 25ch; font-size: 0.98rem; line-height: 1.4; }
+.wall-try { min-height: 48px; padding: 0 1.9rem; border-radius: 15px; background: linear-gradient(145deg, #f0d592, #d4a650 55%, #c08428); color: #2a1a0c; font-size: 1.02rem; font-weight: 800; }
+.wall-try:disabled { background: none; color: #f0d060; box-shadow: inset 0 0 0 1.5px rgba(240, 200, 80, 0.6); }
+
+@media (prefers-reduced-motion: reduce) { .wb-world, .wb-zoom, .wb-glide { transition: none; } }

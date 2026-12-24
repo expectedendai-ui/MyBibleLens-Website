@@ -98,9 +98,12 @@
   function line(s, color) { var p = document.createElementNS(SVGNS, "path"); p.setAttribute("pathLength", "1"); p.setAttribute("stroke", color); s.append(p); return p; }
   function curve(p, x1, y1, x2, y2) { var m = (x2 - x1) * 0.5; p.setAttribute("d", Math.abs(x2 - x1) > Math.abs(y2 - y1) ? "M" + x1 + " " + y1 + "C" + (x1 + m) + " " + y1 + " " + (x2 - m) + " " + y2 + " " + x2 + " " + y2 : "M" + x1 + " " + y1 + "C" + x1 + " " + (y1 + (y2 - y1) / 2) + " " + x2 + " " + (y2 - (y2 - y1) / 2) + " " + x2 + " " + y2); }
   function cardHtml(ref) { return "<b>" + ref + " · KJV</b><p>" + KJV[ref] + "</p>"; }
-  function cursor(root, name) { var c = WHO[name], e = el("div", "lv-cur", '<svg viewBox="0 0 252 276"><path d="M10 10 L238 126 Q254 138 236 148 Q148 180 92 260 Q78 276 70 257 Z" fill="' + c + '" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></svg><em>' + name + "</em>"); e.style.setProperty("--c", c); e.setAttribute("aria-hidden", "true"); e.style.transform = "translate(-80px,-80px)"; root.append(e); return e; }
+  function cursor(root, name, color) { var c = color || WHO[name], e = el("div", "lv-cur", '<svg viewBox="0 0 252 276"><path d="M10 10 L238 126 Q254 138 236 148 Q148 180 92 260 Q78 276 70 257 Z" fill="' + c + '" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></svg><em>' + name + "</em>"); e.style.setProperty("--c", c); e.setAttribute("aria-hidden", "true"); e.style.transform = "translate(-80px,-80px)"; root.append(e); return e; }
   function seen(node, fn) { new IntersectionObserver(function (es) { fn(es[es.length - 1].isIntersecting); }, { rootMargin: "60px" }).observe(node); }
   function onResize(node, fn) { var t, w = node.clientWidth, h = node.clientHeight; new ResizeObserver(function () { if (Math.abs(node.clientWidth - w) < 2 && Math.abs(node.clientHeight - h) < 2) return; w = node.clientWidth; h = node.clientHeight; clearTimeout(t); t = setTimeout(fn, 160); }).observe(node); }
+
+  /* The wall of boards (mbl-wall.js) is built with the same pieces. */
+  window.MBLKit = { calm: calm, STK: STK, el: el, paint: paint, backdrop: backdrop, air: air, svg: svg, line: line, curve: curve, cardHtml: cardHtml, cursor: cursor, onResize: onResize };
 
   /* ===== The waitlist: one form written in the page, copied to the bottom of it ===== */
   (function () {
@@ -194,7 +197,8 @@
       var s = el("script"); s.src = "assets/live/mbl-party.js"; s.onload = function () { window.MBLParty(say, give); }; document.head.append(s);
     }
     if (location.hostname === "localhost" && /[?&]party\b/.test(location.search)) party(true);
-    if (hero.dataset.check) { count(); setInterval(count, 30000); document.addEventListener("visibilitychange", count); } else if (draft) show(0);
+    /* The words (MBLT) come from a script further down the page, so the first count waits for them. */
+    if (hero.dataset.check) { document.addEventListener("DOMContentLoaded", count); setInterval(count, 30000); document.addEventListener("visibilitychange", count); } else if (draft) show(0);
     window.MBLGoal = show;
 
     var kept = null; try { kept = localStorage.getItem(KEEP); } catch (x) {}
