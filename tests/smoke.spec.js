@@ -6,17 +6,17 @@ const { waitForPageReady, settleLazyFlows, attachConsoleErrorWatch } = require("
 // here so this public file does not carry it either.
 const PRIVATE_SITE = ["expectedend", "co"].join(".");
 
-test.describe("MyBibleLens marketing site — smoke", () => {
-  // Tests never knock on the real waitlist.
-  test.beforeEach(({ page }) =>
-    page.route("https://join.mybiblelens.us/", (route) =>
-      route.fulfill({
-        json: { ok: true, total: 0 },
-        headers: { "Access-Control-Allow-Origin": "*" },
-      })
-    )
-  );
+// Tests never knock on the real waitlist.
+test.beforeEach(({ page }) =>
+  page.route("https://join.mybiblelens.us/", (route) =>
+    route.fulfill({
+      json: { ok: true, total: 0 },
+      headers: { "Access-Control-Allow-Origin": "*" },
+    })
+  )
+);
 
+test.describe("MyBibleLens marketing site — smoke", () => {
   test("loads with no console errors", async ({ page }) => {
     const getErrors = attachConsoleErrorWatch(page);
     await page.goto("/");
