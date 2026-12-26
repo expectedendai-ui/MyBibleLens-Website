@@ -1,4 +1,4 @@
-/* The 50,000 celebration: the ending of the Welcome film, alive. A wall of boards joined by gold threads, people's cursors
+/* The celebration at 100,000 and at every goal after it: the ending of the Welcome film, alive. A wall of boards joined by gold threads, people's cursors
    everywhere, and a camera that flies in and out. Loaded only when the waitlist gets there (mbl-live.js). The names are
    invented first names, in the app's languages: nobody on the real list is ever shown. */
 (function () {
@@ -23,12 +23,12 @@
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
 
-  window.MBLParty = function (say, share) {
+  window.MBLParty = function (say, share, goal) {
     var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, box = document.createElement("dialog"), css = document.createElement("style"), back = document.activeElement;
     css.textContent = CSS; box.className = "pt"; box.setAttribute("aria-labelledby", "pt-h");
     box.innerHTML = '<canvas aria-hidden="true"></canvas><div class="pt-card"><h2 id="pt-h" tabindex="-1" autofocus></h2><p class="pt-line"></p><div class="pt-btns"><button class="pt-share" type="button"></button><button class="pt-go" type="button"></button></div></div>';
     var q = function (s) { return box.querySelector(s); };
-    q("h2").textContent = say("wl.won").replace("{g}", (50000).toLocaleString()); q(".pt-line").textContent = say("wl.party"); q(".pt-share").textContent = say("wl.share"); q(".pt-go").textContent = say("wl.more");
+    q("h2").textContent = say("wl.won").replace("{g}", goal.toLocaleString()); q(".pt-line").textContent = say("wl.party"); q(".pt-share").textContent = say("wl.share"); q(".pt-go").textContent = say("wl.more");
     q(".pt-share").onclick = share; q(".pt-go").onclick = function () { box.close(); };
     document.head.append(css); document.body.append(box); document.documentElement.style.overflow = "hidden"; box.showModal();
 

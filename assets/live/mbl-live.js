@@ -164,39 +164,43 @@
       $(".wl-copy", f).addEventListener("click", copy);
     });
     /* How many are on the list, live. The true number shows from FLOOR up; before that, an invitation to be early.
-       Passing a goal moves the page to the next one by itself: add a goal here to go further. */
-    var GOALS = [5000, 10000, 50000], TOP = GOALS[GOALS.length - 1], FLOOR = 100, total = 0, shown = 0, news = null, tick;
+       Passing a goal moves the page to the next one by itself, without end: after the last one here come 1,000,000,
+       2,500,000, 5,000,000, 10,000,000 and so on. BIG is the headline goal, and the first with the full celebration. */
+    var GOALS = [5000, 10000, 50000, 100000, 250000, 500000], BIG = 100000, FLOOR = 100, total = 0, shown = 0, news = null, tick;
     function num(n) { return Math.round(n).toLocaleString(); }
     function fill(key, n, g, h) { return say(key).replace("{n}", num(n)).replace("{g}", num(g)).replace("{h}", num(h)); }
     /* The cheer above the bar. A goal just passed is celebrated first, then the way to the next one. */
     function cheer(goal, before) {
-      if (total >= TOP) return fill("wl.won", 0, TOP, 0);
       if (total >= goal * 0.85) return say("wl.near");
       if (total >= goal * 0.5 && total >= before * 1.2) return say("wl.half");
       return before ? fill("wl.hit", 0, before, goal) : "";
     }
+    function next() {
+      while (total >= GOALS[GOALS.length - 1]) GOALS.push(GOALS[GOALS.length - 3] * 10);
+      return GOALS.find(function (g) { return g > total; });
+    }
     function paintGoal(n) {
-      var i = 0; while (i < GOALS.length - 1 && total >= GOALS[i]) i++;
-      var goal = GOALS[i], text = cheer(goal, i ? GOALS[i - 1] : 0), early = total < FLOOR;
+      var goal = next(), text = cheer(goal, GOALS[GOALS.indexOf(goal) - 1] || 0), early = total < FLOOR;
       forms.forEach(function (f) {
         $(".wl-goal", f).hidden = false; $(".wl-bar i", f).style.width = Math.max(2, Math.min(100, n / goal * 100)) + "%";
         $(".wl-in", f).textContent = early ? fill("wl.first", 0, goal, 0) : fill("wl.in", n, 0, 0); $(".wl-to", f).textContent = early ? "" : fill("wl.goal", 0, goal, 0);
-        $(".wl-big", f).textContent = goal === TOP ? "" : fill("wl.big", 0, TOP, 0);
+        $(".wl-big", f).textContent = goal >= BIG ? "" : fill("wl.big", 0, BIG, 0);
         if (text !== news) { var hit = $(".wl-hit", f); hit.hidden = !text; hit.textContent = text; if (text && news !== null && !calm) { hit.classList.remove("wow"); void hit.offsetWidth; hit.classList.add("wow"); } }
       });
       news = text;
     }
     function show(n) {
-      total = n; if (n >= TOP) party(); cancelAnimationFrame(tick); if (calm || document.hidden) return paintGoal(shown = n);
+      total = n; var won = GOALS[GOALS.indexOf(next()) - 1]; if (won >= BIG && n < won * 1.05) party(won); cancelAnimationFrame(tick); if (calm || document.hidden) return paintGoal(shown = n);
       var from = shown, at = performance.now(); (function step(now) { var k = Math.min(1, Math.max(0, now - at) / 1200); shown = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3))); paintGoal(shown); if (k < 1) tick = requestAnimationFrame(step); })(at);
     }
     function count() { if (!document.hidden) fetch(hero.dataset.join).then(function (r) { return r.json(); }).then(function (r) { if (r.ok && r.total > total) show(r.total); else if (r.ok && news === null) show(total); }).catch(function () {}); }
-    /* 50,000! Everybody sees the celebration once, and never in the middle of typing their email. */
-    function party(again) {
-      if (!again) { try { if (localStorage.getItem("mbl_party")) return; } catch (x) {} if (busy || document.activeElement.type === "email" || $("dialog[open]")) return; try { localStorage.setItem("mbl_party", "1"); } catch (x) {} }
-      var s = el("script"); s.src = "assets/live/mbl-party.js"; s.onload = function () { window.MBLParty(say, give); }; document.head.append(s);
+    /* 100,000, and every goal after it! Each visitor sees a goal's celebration once, only while it is fresh (up to 5% past the
+       goal, so later visitors meet the email box first), and never in the middle of typing their email. */
+    function party(goal, again) {
+      if (!again) { try { if (localStorage.getItem("mbl_party") >= goal) return; } catch (x) {} if (busy || document.activeElement.type === "email" || $("dialog[open]")) return; try { localStorage.setItem("mbl_party", goal); } catch (x) {} }
+      var s = el("script"); s.src = "assets/live/mbl-party.js"; s.onload = function () { window.MBLParty(say, give, goal); }; document.head.append(s);
     }
-    if (location.hostname === "localhost" && /[?&]party\b/.test(location.search)) party(true);
+    if (location.hostname === "localhost" && /[?&]party\b/.test(location.search)) party(BIG, true);
     /* The words (MBLT) come from a script further down the page, so the first count waits for them. */
     if (hero.dataset.check) { document.addEventListener("DOMContentLoaded", count); setInterval(count, 30000); document.addEventListener("visibilitychange", count); } else if (draft) show(0);
     window.MBLGoal = show;

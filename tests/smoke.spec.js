@@ -68,30 +68,20 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     await expect(form.locator(".wl-done")).toBeHidden();
   });
 
-  test("the live total climbs through 5,000 and 10,000 to the big goal of 50,000", async ({
-    page,
-  }) => {
+  test("the live total climbs from goal to goal without an end", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" }); // the numbers land at once, so many goals fit in one test
     let total = 3;
     await page.route("https://join.mybiblelens.us/", (route) =>
       route.fulfill({ json: { ok: true, total }, headers: { "Access-Control-Allow-Origin": "*" } })
     );
     await page.goto("/");
     const goal = page.locator("#hero .wl-goal");
+    const party = page.locator("dialog.pt");
     await expect(goal.locator(".wl-in")).toHaveText("Be one of the first 5,000!");
-    await expect(goal.locator(".wl-big")).toHaveText("Together, let's reach 50,000!");
+    await expect(goal.locator(".wl-big")).toHaveText("Together, let's reach 100,000!");
     await expect(page.locator("#hero .wl-form")).not.toContainText("13 or older");
 
-    for (const [now, cheer, next] of [
-      [2499, "", "5,000"],
-      [2500, "We're over halfway there!", "5,000"],
-      [4250, "Almost there!", "5,000"],
-      [5000, "We reached 5,000! New goal: 10,000", "10,000"],
-      [6000, "We're over halfway there!", "10,000"],
-      [8500, "Almost there!", "10,000"],
-      [10000, "We reached 10,000! New goal: 50,000", "50,000"],
-      [25000, "We're over halfway there!", "50,000"],
-      [50000, "We reached 50,000!", "50,000"],
-    ]) {
+    const check = async (now, cheer, next, big) => {
       total = now;
       await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
       await expect(goal.locator(".wl-in")).toHaveText(
@@ -99,20 +89,56 @@ test.describe("MyBibleLens marketing site — smoke", () => {
       );
       await expect(goal.locator(".wl-to")).toHaveText(`Goal: ${next}`);
       await expect(goal.locator(".wl-hit")).toHaveText(cheer);
-      await expect(goal.locator(".wl-big")).toHaveText(
-        next === "50,000" ? "" : "Together, let's reach 50,000!"
-      );
+      await expect(goal.locator(".wl-big")).toHaveText(big);
+    };
+    for (const [now, cheer, next] of [
+      [2499, "", "5,000"],
+      [2500, "We're over halfway there!", "5,000"],
+      [4250, "Almost there!", "5,000"],
+      [5000, "We reached 5,000! New goal: 10,000", "10,000"],
+      [10000, "We reached 10,000! New goal: 50,000", "50,000"],
+      [25000, "We're over halfway there!", "50,000"],
+    ])
+      await check(now, cheer, next, "Together, let's reach 100,000!");
+    await check(50000, "We reached 50,000! New goal: 100,000", "100,000", "");
+    await check(99999, "Almost there!", "100,000", "");
+    await expect(party).toHaveCount(0);
+
+    // From 100,000 on, every goal opens the celebration by itself, once, and it closes onto the page.
+    for (const [won, next] of [
+      ["100,000", "250,000"],
+      ["250,000", "500,000"],
+      ["500,000", "1,000,000"],
+      ["1,000,000", "2,500,000"],
+      ["2,500,000", "5,000,000"],
+      ["5,000,000", "10,000,000"],
+      ["10,000,000", "25,000,000"],
+    ]) {
+      const line = `We reached ${won}! New goal: ${next}`;
+      await check(Number(won.replaceAll(",", "")), line, next, "");
+      await expect(party.locator("h2")).toHaveText(`We reached ${won}!`);
+      await expect(party).toContainText("Look what we did together!");
+      await party.locator(".pt-go").click();
+      await expect(party).toHaveCount(0);
     }
-    // The celebration opens by itself, once, and closes onto the page.
-    const party = page.locator("dialog.pt");
-    await expect(party.locator("h2")).toHaveText("We reached 50,000!");
-    await expect(party).toContainText("Look what we did together!");
-    await party.locator(".pt-go").click();
-    await expect(party).toHaveCount(0);
-    await expect(page.locator("#platforms .wl-in")).toHaveText("50,000 already on the list");
+    await expect(page.locator("#platforms .wl-in")).toHaveText("10,000,000 already on the list");
     await page.reload();
-    await expect(goal.locator(".wl-in")).toHaveText("50,000 already on the list");
+    await expect(goal.locator(".wl-in")).toHaveText("10,000,000 already on the list");
     await expect(party).toHaveCount(0);
+  });
+
+  test("a new visitor long after a goal meets the email box, not the celebration", async ({
+    page,
+  }) => {
+    await page.route("https://join.mybiblelens.us/", (route) =>
+      route.fulfill({
+        json: { ok: true, total: 105000 },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      })
+    );
+    await page.goto("/");
+    await expect(page.locator("#hero .wl-in")).toHaveText("105,000 already on the list");
+    await expect(page.locator("dialog.pt")).toHaveCount(0);
   });
 
   test("a real sign-up sends the email, language and invite, then shows the spot and link", async ({
