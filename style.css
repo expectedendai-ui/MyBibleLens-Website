@@ -1615,6 +1615,9 @@ a:hover {
   gap: 0.2rem;
   animation: floating-nav-mobile-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+.floating-nav__mobile[hidden] {
+  display: none;
+}
 .floating-nav__mobile a {
   font-family: var(--font-body);
   font-size: 0.95rem;

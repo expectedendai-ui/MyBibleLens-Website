@@ -585,13 +585,23 @@ test.describe("MyBibleLens marketing site — smoke", () => {
     await expect(aboutLink).toHaveAttribute("href", "legal.html#about");
   });
 
+  test("the About page menu stays closed until it is tapped", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/legal.html#about");
+    await page.locator(".about-foot").scrollIntoViewIfNeeded();
+    await expect(page.locator("#floating-nav")).not.toHaveAttribute("data-hidden", "true");
+    await expect(page.locator("#floating-nav-mobile")).toBeHidden();
+    await page.locator("#floating-nav-toggle").click();
+    await expect(page.locator("#floating-nav-mobile")).toBeVisible();
+  });
+
   test("about page is about the app, not a personal story, and fits a phone", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/legal.html#about");
     const about = page.locator("#about");
     await expect(about.getByRole("heading", { level: 1 })).toHaveText("About MyBibleLens");
     await expect(about).not.toContainText(/Denzel|Rigaud|LLC/);
-    await expect(about.locator(".company-attribution")).toHaveText("Made by ExpectedEnd");
+    await expect(about.locator(".company-attribution")).toHaveText("Built by ExpectedEnd");
     await expect(about.locator(".company-attribution")).toHaveAttribute(
       "href",
       "https://expectedend.co/"
