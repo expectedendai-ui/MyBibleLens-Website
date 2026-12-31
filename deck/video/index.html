@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      The YouTube player for a video on a Sermon Deck slide in the iPhone app. YouTube refuses a player whose page has no
+      web address ("Error 153"), and a page inside the iPhone app has none, so the app shows this page in the slide and
+      this page holds the player. The video is named after the #, which a browser never sends to a server. The page keeps
+      nothing, reads nothing else and loads nothing but the player.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sermon Deck video · MyBibleLens</title>
+    <link rel="stylesheet" href="/deck/video/player.css" />
+  </head>
+  <body>
+    <script src="/deck/video/player.js"></script>
+  </body>
+</html>
